@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مصحف المدينة التفاعلي - مجمع الملك فهد</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b5e20">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصحف المدينة">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4ecd4;color:#1b3a24;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.hd{width:100%;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;text-align:center;padding:26px 14px 22px;border-bottom:5px solid #c9a227}
+.hd img{width:84px;height:84px;border-radius:20px;border:3px solid #c9a227;box-shadow:0 3px 10px #0005}
+.hd h1{font-size:clamp(1.5rem,6.4vw,2.3rem);margin:12px 0 4px;font-weight:900}
+.hd p{margin:0;font-size:clamp(.95rem,3.8vw,1.15rem);opacity:.95}
+main{width:100%;max-width:640px;padding:18px 14px 0}
+#resume{display:none;width:100%;margin:0 0 16px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#6a3394,#4b2272);color:#fff;font-family:inherit;font-size:clamp(1.15rem,4.8vw,1.45rem);font-weight:900;cursor:pointer;box-shadow:0 3px 10px #0004}
+#inst{width:100%;margin:0 0 16px;padding:14px;border-radius:16px;background:#fff;border:2.5px solid #c9a227;color:#7a4d10;font-family:inherit;font-size:clamp(1rem,4.2vw,1.2rem);font-weight:800;cursor:pointer}
+h2{font-size:clamp(1.1rem,4.6vw,1.35rem);color:#1b5e20;margin:10px 2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p{min-height:96px;border:3px solid #1b5e20;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#1b5e20;font-weight:900;box-shadow:0 2px 8px #0002;padding:10px 6px}
+.p .n{font-size:clamp(1.3rem,5.5vw,1.7rem)}
+.p .r{font-size:clamp(.9rem,3.6vw,1.05rem);color:#7a4d10;font-weight:800}
+.p:active{background:#e8f5e9}
+.ft{margin-top:22px;text-align:center;color:#7a4d10;font-size:.95rem;font-weight:700;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="hd">
+<img src="icon-192.png" alt="مصحف المدينة">
+<h1>مُصْحَفُ الْمَدِينَةِ التَّفَاعُلِيُّ</h1>
+<p>طَبْعَةُ مُجَمَّعِ الْمَلِكِ فَهْدٍ • بِصَوْتِ الشَّيْخِ مُحَمَّدِ صِدِّيقِ الْمِنْشَاوِيِّ</p>
+</div>
+<main>
+<button id="resume"></button>
+<button id="inst">📲 تَثْبِيتُ التَّطْبِيقِ عَلَى الشَّاشَةِ الرَّئِيسِيَّةِ</button>
+<h2>اخْتَرِ الْجُزْءَ:</h2>
+<div class="grid" id="gr"></div>
+<div class="ft">إعداد الأستاذ / محمد عبدالقادر البحيري<br>لَا تَنْسَوْنِي وَوَالِدَيَّ مِنْ خَالِصِ دُعَائِكُمْ</div>
+</main>
+<script>
+var R=[['1','1 - 61'],['2','62 - 120'],['3','121 - 181'],['4','182 - 241'],['5','242 - 301'],['6','302 - 361'],['7','362 - 421'],['8','422 - 481'],['9','482 - 541'],['10','542 - 604']];
+var gr=document.getElementById('gr');
+R.forEach(function(r,i){
+  var a=document.createElement('a');a.className='p';a.href='p'+(i+1)+'.html';
+  a.innerHTML='<span class="n">الملف '+r[0]+'</span><span class="r">صفحات '+r[1]+'</span>';
+  gr.appendChild(a);
+});
+// resume: newest saved position across parts
+try{
+  var best=null;
+  for(var i=0;i<10;i++){var st=JSON.parse(localStorage.getItem('mstate_p'+i)||'null');if(st&&st.p){if(!best||st.t>=(best.st.t||0))best={i:i,st:st};}}
+  if(best){var b=document.getElementById('resume');b.style.display='block';
+    b.textContent='▶ تَابِعْ مِنْ حَيْثُ تَوَقَّفْتَ: الْمِلَفُ '+(best.i+1)+' - صَفْحَةُ '+best.st.p;
+    b.onclick=function(){location.href='p'+(best.i+1)+'.html';};}
+}catch(e){}
+// install prompt
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+document.getElementById('inst').onclick=function(){
+  if(deferred){deferred.prompt();return;}
+  alert('لِتَثْبِيتِ التَّطْبِيقِ:\n\nفِي كْرُوم (أَنْدْرُوِيد): اضْغَطْ ⋮ ثُمَّ «تَثْبِيتُ التَّطْبِيقِ» أَوْ «إِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».\n\nفِي سَفَارِي (آيْفُون): اضْغَطْ زَرَّ الْمُشَارَكَةِ ثُمَّ «إِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».');
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script>
+</body>
+</html>
