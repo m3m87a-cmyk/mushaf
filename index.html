@@ -24,7 +24,7 @@ body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4ecd4;color:#1b3a
 .hd h1{font-size:clamp(1.05rem,4.6vw,1.6rem);margin:0;font-weight:900}
 .hd p{margin:2px 0 0;font-size:clamp(.68rem,2.9vw,.9rem);opacity:.95}
 main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));flex:1;min-height:0;display:flex;flex-direction:column}
-#resume{display:none;padding:4px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#6a3394,#4b2272);color:#fff;font-family:inherit;font-size:clamp(.78rem,3.2vw,.95rem);font-weight:900;cursor:pointer;white-space:nowrap}
+#resumeX{display:none;padding:4px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#6a3394,#4b2272);color:#fff;font-family:inherit;font-size:clamp(.78rem,3.2vw,.95rem);font-weight:900;cursor:pointer;white-space:nowrap}
 .btnrow{display:flex;gap:8px;margin:0 0 6px;justify-content:space-between;align-items:center}
 #inst,#fsb2{flex:0 0 auto;padding:4px 10px;border-radius:10px;background:#fff;border:2px solid #c9a227;color:#7a4d10;font-family:inherit;font-size:clamp(.78rem,3.2vw,.95rem);font-weight:800;cursor:pointer;white-space:nowrap}
 #fsb2{background:#e8f5e9;border-color:#1b5e20;color:#1b5e20}
@@ -47,7 +47,7 @@ main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inse
 <main>
 <div class="btnrow">
 <button id="inst"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>تثبيت التطبيق</button>
-<button id="resume"></button>
+
 <button id="fsb2"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ</button>
 </div>
 <div class="grid" id="gr"></div>
@@ -88,14 +88,6 @@ function fit(){
 window.addEventListener('resize',fit);
 window.addEventListener('orientationchange',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-// resume: newest saved position across parts
-try{
-  var best=null;
-  for(var i=0;i<10;i++){var st=JSON.parse(localStorage.getItem('mstate_p'+i)||'null');if(st&&st.p){if(!best||st.t>=(best.st.t||0))best={i:i,st:st};}}
-  if(best){var b=document.getElementById('resume');b.style.display='block';
-    b.textContent='متابعة التصفح';
-    b.onclick=function(){location.href='p'+(best.i+1)+'.html';};}
-}catch(e){}
 // install prompt
 var deferred=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
