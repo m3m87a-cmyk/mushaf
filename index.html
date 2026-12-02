@@ -100,9 +100,9 @@ var _fsd=false;function fsH(){var d=document;if(d.fullscreenElement||d.webkitFul
 ['pointerup','touchend','click'].forEach(function(n){document.addEventListener(n,fsH,true);});
 document.addEventListener('fullscreenchange',function(){var on=document.fullscreenElement||document.webkitFullscreenElement;if(!on)_fsd=false;fit();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&_fsd!==null){var d=document;if(!(d.fullscreenElement||d.webkitFullscreenElement)){var e=d.documentElement,r=e.requestFullscreen||e.webkitRequestFullscreen;if(r)try{var p=r.call(e);if(p&&p.catch)p.catch(function(){});}catch(x){}}}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+if('serviceWorker' in navigator){var _hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSW&&!window._rl){window._rl=1;location.reload();}});navigator.serviceWorker.register('sw.js').catch(function(){});}
 fit();setTimeout(fit,300);
 </script>
-<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v18')caches.delete(k);});});}}catch(e){}</script>
+<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v28')caches.delete(k);});});}}catch(e){}</script>
 </body>
 </html>
