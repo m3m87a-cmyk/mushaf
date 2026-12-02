@@ -156,7 +156,19 @@ body.nobar #stage{top:0}body.nobar #zc,body.nobar #pnum,body.nobar .nv{display:n
 #rph{display:none!important}
 #rpl{position:fixed;flex:none;border:3px solid #ffd54f;border-radius:0 0 14px 14px;background:#0d3b1e;padding:6px;box-shadow:0 8px 24px #000a}
 #rpl button{font-size:clamp(1.05rem,4.2vw,1.45rem)!important;padding:10px 6px!important;margin:0 0 6px!important;border-radius:12px!important;line-height:1.35}
-</style><style>#rpl button{white-space:nowrap!important;overflow:hidden;padding:6px 3px!important;margin:0 0 4px!important;border-width:2px!important;line-height:1.25!important}#rpl{padding:4px!important}</style><style>#rsel{max-width:clamp(150px,46vw,320px)!important;width:clamp(150px,46vw,320px)!important}</style></head><body><div id="splash" style="position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Tahoma,Arial,sans-serif;color:#1b5e20;font-weight:800;font-size:1.4rem;direction:rtl"><img src="icon-192.png" width="120" height="120" alt="" style="border-radius:22px;box-shadow:0 4px 16px #0003"><div>مصحف المدينة</div><div style="font-size:1rem;color:#7a4d10">جارٍ فتح الصفحة...</div></div><div id="jsd">⚠️ حَمِّلِ الْمِلَفَّ ثُمَّ افْتَحْهُ مِنَ «الْمِلَفَّاتِ/التَّنْزِيلَاتِ» بِمُتَصَفِّحِ كْرُوم أَوْ سَفَارِي لِيَعْمَلَ التَّفَاعُلُ وَالصَّوْتُ.</div>
+</style><style>#rpl button{white-space:nowrap!important;overflow:hidden;padding:6px 3px!important;margin:0 0 4px!important;border-width:2px!important;line-height:1.25!important}#rpl{padding:4px!important}</style><style>#rsel{max-width:clamp(150px,46vw,320px)!important;width:clamp(150px,46vw,320px)!important}</style><style>
+html body #penui.on{box-sizing:border-box!important;border-width:3px!important;border-radius:16px!important;padding:8px 10px!important;gap:8px!important;align-items:center!important}
+html body #penui.h.on{flex-wrap:wrap!important;justify-content:space-around!important;row-gap:8px!important;overflow:visible!important;max-width:none!important;height:auto!important}
+html body #penui.v.on{flex-direction:column!important;flex-wrap:nowrap!important;overflow-y:auto!important;overflow-x:hidden!important;justify-content:flex-start!important;scrollbar-width:none}
+html body #penui button{font-size:1.75rem!important;min-height:54px!important;min-width:54px!important;padding:4px 12px!important;border-width:3px!important;border-radius:14px!important;line-height:1.1!important}
+html body #penui .cl{width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;padding:0!important}
+html body #penui #pwn,html body #penui #hov{width:44px!important;height:44px!important;font-size:1.3rem!important;min-width:0!important;min-height:0!important}
+html body #penui input[type=range]{width:150px!important;height:34px!important}
+html body #penui #pgrip{width:46px!important;height:46px!important;font-size:24px!important;min-height:0!important}
+html body #penui.v .spw{width:48px!important;height:150px!important}
+html body #penui.v .spw input[type=range]{width:120px!important;margin:-17px 0 0 -60px!important}
+#ptab{width:56px!important;height:56px!important;font-size:1.7rem!important}
+</style></head><body><div id="splash" style="position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Tahoma,Arial,sans-serif;color:#1b5e20;font-weight:800;font-size:1.4rem;direction:rtl"><img src="icon-192.png" width="120" height="120" alt="" style="border-radius:22px;box-shadow:0 4px 16px #0003"><div>مصحف المدينة</div><div style="font-size:1rem;color:#7a4d10">جارٍ فتح الصفحة...</div></div><div id="jsd">⚠️ حَمِّلِ الْمِلَفَّ ثُمَّ افْتَحْهُ مِنَ «الْمِلَفَّاتِ/التَّنْزِيلَاتِ» بِمُتَصَفِّحِ كْرُوم أَوْ سَفَارِي لِيَعْمَلَ التَّفَاعُلُ وَالصَّوْتُ.</div>
 <div id="stage"><div id="book"></div></div>
 <button class="nv" id="nvn" onclick="flip(1)" title="الصفحة التالية">‹</button><button class="nv" id="nvp" onclick="flip(-1)" title="الصفحة السابقة">›</button>
 <div id="zc"><button onclick="zoom(1)" title="تكبير">＋</button><span id="zl" style="min-width:46px;text-align:center;font-size:1.05rem;color:#7a4d10">100%</span><button onclick="zoom(-1)" title="تصغير">－</button></div><div id="pnum"></div>
@@ -192,7 +204,7 @@ function mk(p){var d=document.createElement('div');d.className='pgw';d.dataset.p
  M.pages[p-1].forEach(function(s){var e=document.createElement('div');e.className='sg';e.dataset.g=s[0];e.style.left=(s[1]/W*100)+'%';e.style.top=(s[2]/H*100)+'%';e.style.width=((s[3]-s[1])/W*100)+'%';e.style.height=((s[4]-s[2])/H*100)+'%';d.appendChild(e);});return d;}
 var _rt=0,PL={};function preImg(p){if(p<LO||p>HI||PL[p])return;try{var i=new Image();i.src=pageUrl(p);PL[p]=i;if(i.decode)i.decode().catch(function(){});}catch(e){}}
 function render(){layout();var bk=document.getElementById('book');var ps=spreadPages(cur);
- var avH=innerHeight,avW=innerWidth,n=1;
+ var avH=(document.getElementById('stage').clientHeight||innerHeight),avW=(document.getElementById('stage').clientWidth||innerWidth),n=1;
  var SF=Math.min(avW/W,avH/H),SC=Math.max(avW/W,avH/H),SM=Math.min(avW/(W*0.948),avH/(H*0.994));
  var s0=(single?Math.min(SC,SM):Math.min(avW/(W*2+8),avH/H))*ZM,h=H*s0,w=W*s0;
  var order=single?[ps[0]]:[ps[1],ps[0]];
@@ -522,4 +534,26 @@ pk.addEventListener('click',function(e){if(e.target===pk)rpClose();});
 })();</script><script>(function(){var sel=document.getElementById('rsel'),l=document.getElementById('rpl'),pk=document.getElementById('rpk');
 function fit(){var r=sel.getBoundingClientRect();l.style.maxHeight=Math.min(window.innerHeight*0.5,window.innerHeight-r.bottom-14)+'px';var bs=l.querySelectorAll('button');bs.forEach(function(x){x.textContent=x.textContent.replace(/^الشيخ\s+/,'').replace(/\s*-\s*المصحف المعلم/,' (المعلم)');});var cw=l.clientWidth-14;if(l.scrollHeight>l.clientHeight)cw-=12;
  var mn=20;bs.forEach(function(b){var fs=20;b.style.setProperty('font-size',fs+'px','important');while(b.scrollWidth>b.clientWidth+1&&fs>8){fs-=0.5;b.style.setProperty('font-size',fs+'px','important');}if(fs<mn)mn=fs;});bs.forEach(function(b){b.style.setProperty('font-size',mn+'px','important');});}
-new MutationObserver(function(){setTimeout(fit,0);setTimeout(fit,60);}).observe(pk,{attributes:true,attributeFilter:['class']});})();</script><script>(function(){var l=document.getElementById('rpl');new MutationObserver(function(){l.querySelectorAll('button').forEach(function(b){b.textContent=b.textContent.replace(/^الشيخ\s+/,'');});}).observe(l,{childList:true});})();</script></body></html>
+new MutationObserver(function(){setTimeout(fit,0);setTimeout(fit,60);}).observe(pk,{attributes:true,attributeFilter:['class']});})();</script><script>(function(){var l=document.getElementById('rpl');new MutationObserver(function(){l.querySelectorAll('button').forEach(function(b){b.textContent=b.textContent.replace(/^الشيخ\s+/,'');});}).observe(l,{childList:true});})();</script><script>(function(){
+var pu=document.getElementById('penui'),st=document.getElementById('stage');if(!pu||!st)return;
+var last='';
+function dock(){try{return JSON.parse(localStorage.getItem('penDock2')||'null')||{edge:'right',pos:.5};}catch(e){return {edge:'right',pos:.5};}}
+function topH(){var b=document.getElementById('bar');if(!b||document.body.classList.contains('nobar'))return 0;var r=b.getBoundingClientRect();return r.bottom>0?Math.round(r.bottom):0;}
+function reserve(l,r,t,b){var k=[l,r,t,b].join();st.style.setProperty('left',l+'px','important');st.style.setProperty('right',r+'px','important');st.style.setProperty('top',t+'px','important');st.style.setProperty('bottom',b+'px','important');if(k!==last){last=k;try{render();}catch(e){}}}
+window.placePen=function(){try{
+ if(!pu.classList.contains('on')){pu.style.removeProperty('width');pu.style.removeProperty('height');reserve(0,0,0,0);return;}
+ var PD=dock(),v=PD.edge==='left'||PD.edge==='right';pu.classList.toggle('v',v);pu.classList.toggle('h',!v);
+ var W=document.documentElement.clientWidth,H=innerHeight,tH=topH(),m=4;
+ pu.style.transform='none';pu.style.left='0px';pu.style.top='0px';
+ if(!v){pu.style.setProperty('width',(W-2*m)+'px','important');pu.style.maxHeight='';pu.style.setProperty('height','auto','important');}
+ else{pu.style.setProperty('width','auto','important');pu.style.setProperty('height','auto','important');pu.style.setProperty('max-height',(H-tH-2*m)+'px','important');}
+ var w=pu.offsetWidth,h=pu.offsetHeight,x,y;
+ if(PD.edge==='top'){x=m;y=tH+m;}else if(PD.edge==='bottom'){x=m;y=H-m-h;}else if(PD.edge==='left'){x=m;y=tH+m+PD.pos*Math.max(0,H-tH-2*m-h);}else{x=W-m-w;y=tH+m+PD.pos*Math.max(0,H-tH-2*m-h);}
+ pu.style.left=x+'px';pu.style.top=y+'px';
+ var l=0,r=0,t=0,b=0;
+ if(PD.edge==='top')t=Math.round(y+h+m);else if(PD.edge==='bottom')b=Math.round(H-y+m);else if(PD.edge==='left')l=Math.round(x+w+m);else r=Math.round(W-x+m);
+ reserve(l,r,t,b);
+}catch(e){}};
+['resize'].forEach(function(n){addEventListener(n,function(){setTimeout(window.placePen,50);});});
+setTimeout(window.placePen,300);
+})();</script></body></html>
