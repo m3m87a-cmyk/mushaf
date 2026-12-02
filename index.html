@@ -113,5 +113,6 @@ fsb2.onclick=function(){var d=document,e=d.documentElement,on=d.fullscreenElemen
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 fit();setTimeout(fit,300);
 </script>
+<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v16')caches.delete(k);});});}}catch(e){}</script>
 </body>
 </html>
