@@ -10,6 +10,11 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مصحف المدينة">
+<meta property="og:title" content="مصحف المدينة التفاعلي">
+<meta property="og:description" content="طبعة مجمع الملك فهد • بصوت الشيخ محمد صديق المنشاوي">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://m3m87a-cmyk.github.io/mushaf/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -19,28 +24,30 @@ body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4ecd4;color:#1b3a
 .hd h1{font-size:clamp(1.05rem,4.6vw,1.6rem);margin:0;font-weight:900}
 .hd p{margin:2px 0 0;font-size:clamp(.68rem,2.9vw,.9rem);opacity:.95}
 main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));flex:1;min-height:0;display:flex;flex-direction:column}
-#resume{display:none;width:100%;margin:0 0 8px;padding:10px;border:0;border-radius:12px;background:linear-gradient(135deg,#6a3394,#4b2272);color:#fff;font-family:inherit;font-size:clamp(1rem,4.2vw,1.25rem);font-weight:900;cursor:pointer}
+#resume{display:none;flex:1;padding:8px 4px;border:0;border-radius:12px;background:linear-gradient(135deg,#6a3394,#4b2272);color:#fff;font-family:inherit;font-size:clamp(.8rem,3.4vw,1.05rem);font-weight:900;cursor:pointer}
 .btnrow{display:flex;gap:8px;margin:0 0 8px}
 #inst,#fsb2{flex:1;padding:8px 4px;border-radius:12px;background:#fff;border:2px solid #c9a227;color:#7a4d10;font-family:inherit;font-size:clamp(.8rem,3.4vw,1.05rem);font-weight:800;cursor:pointer}
 #fsb2{background:#e8f5e9;border-color:#1b5e20;color:#1b5e20}
 .grid{display:grid;gap:5px;flex:1;min-height:0}
 .p{border:2px solid #1b5e20;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#1b5e20;font-weight:900;padding:2px;overflow:hidden;text-align:center;line-height:1.25}
+.p.r1{background:#e8f5e9}
+.p.r2{background:#fff3da}
 .p .n{white-space:nowrap}
 .p .r{color:#7a4d10;font-weight:800;white-space:nowrap}
-.p:active{background:#e8f5e9}
+.p:active{background:#d7e9ff}
 .ft{text-align:center;color:#7a4d10;font-size:.78rem;font-weight:700;line-height:1.5;margin-top:6px}
 </style>
 </head>
 <body>
 <div class="hd"><img src="icon-192.png" alt="مصحف المدينة"><div><h1>مُصْحَفُ الْمَدِينَةِ التَّفَاعُلِيُّ</h1><p>طَبْعَةُ مُجَمَّعِ الْمَلِكِ فَهْدٍ • بِصَوْتِ الشَّيْخِ مُحَمَّدِ صِدِّيقِ الْمِنْشَاوِيِّ</p></div></div>
 <main>
-<button id="resume"></button>
 <div class="btnrow">
 <button id="inst">📲 تثبيت التطبيق</button>
+<button id="resume"></button>
 <button id="fsb2">⛶ مِلْءُ الشَّاشَةِ</button>
 </div>
 <div class="grid" id="gr"></div>
-<div class="ft">إعداد الأستاذ / محمد عبدالقادر البحيري • لَا تَنْسَوْنِي وَوَالِدَيَّ مِنْ خَالِصِ دُعَائِكُمْ</div>
+<div class="ft">تصميم الفقير إلى الله تعالى محمد بن عبد القادر البحيري<br>لَا تَنْسَوْنِي وَوَالِدَيَّ مِنْ خَالِصِ دُعَائِكُمْ</div>
 </main>
 <script>
 var S=[[1,"الفاتحة",1,1],[2,"البقرة",2,1],[3,"آل عمران",50,1],[4,"النساء",77,2],[5,"المائدة",106,2],[6,"الأنعام",128,3],[7,"الأعراف",151,3],[8,"الأنفال",177,3],[9,"التوبة",187,4],[10,"يونس",208,4],[11,"هود",221,4],[12,"يوسف",235,4],[13,"الرعد",249,5],[14,"إبراهيم",255,5],[15,"الحجر",262,5],[16,"النحل",267,5],[17,"الإسراء",282,5],[18,"الكهف",293,5],[19,"مريم",305,6],[20,"طه",312,6],[21,"الأنبياء",322,6],[22,"الحج",332,6],[23,"المؤمنون",342,6],[24,"النور",350,6],[25,"الفرقان",359,6],[26,"الشعراء",367,7],[27,"النمل",377,7],[28,"القصص",385,7],[29,"العنكبوت",396,7],[30,"الروم",404,7],[31,"لقمان",411,7],[32,"السجدة",415,7],[33,"الأحزاب",418,7],[34,"سبأ",428,8],[35,"فاطر",434,8],[36,"يس",440,8],[37,"الصافات",446,8],[38,"ص",453,8],[39,"الزمر",458,8],[40,"غافر",467,8],[41,"فصلت",477,8],[42,"الشورى",483,9],[43,"الزخرف",489,9],[44,"الدخان",496,9],[45,"الجاثية",499,9],[46,"الأحقاف",502,9],[47,"محمد",507,9],[48,"الفتح",511,9],[49,"الحجرات",515,9],[50,"ق",518,9],[51,"الذاريات",520,9],[52,"الطور",523,9],[53,"النجم",526,9],[54,"القمر",528,9],[55,"الرحمن",531,9],[56,"الواقعة",534,9],[57,"الحديد",537,9],[58,"المجادلة",542,10],[59,"الحشر",545,10],[60,"الممتحنة",549,10],[61,"الصف",551,10],[62,"الجمعة",553,10],[63,"المنافقون",554,10],[64,"التغابن",556,10],[65,"الطلاق",558,10],[66,"التحريم",560,10],[67,"الملك",562,10],[68,"القلم",564,10],[69,"الحاقة",566,10],[70,"المعارج",568,10],[71,"نوح",570,10],[72,"الجن",572,10],[73,"المزمل",574,10],[74,"المدثر",575,10],[75,"القيامة",577,10],[76,"الإنسان",578,10],[77,"المرسلات",580,10],[78,"النبأ",582,10],[79,"النازعات",583,10],[80,"عبس",585,10],[81,"التكوير",586,10],[82,"الانفطار",587,10],[83,"المطففين",587,10],[84,"الانشقاق",589,10],[85,"البروج",590,10],[86,"الطارق",591,10],[87,"الأعلى",591,10],[88,"الغاشية",592,10],[89,"الفجر",593,10],[90,"البلد",594,10],[91,"الشمس",595,10],[92,"الليل",595,10],[93,"الضحى",596,10],[94,"الشرح",596,10],[95,"التين",597,10],[96,"العلق",597,10],[97,"القدر",598,10],[98,"البينة",598,10],[99,"الزلزلة",599,10],[100,"العاديات",599,10],[101,"القارعة",600,10],[102,"التكاثر",600,10],[103,"العصر",601,10],[104,"الهمزة",601,10],[105,"الفيل",601,10],[106,"قريش",602,10],[107,"الماعون",602,10],[108,"الكوثر",602,10],[109,"الكافرون",603,10],[110,"النصر",603,10],[111,"المسد",603,10],[112,"الإخلاص",604,10],[113,"الفلق",604,10],[114,"الناس",604,10]];
@@ -58,7 +65,7 @@ function fit(){
     var cw=(W-(c-1)*gap)/c, rh=(H-(rows-1)*gap)/rows;
     if(rh<16||cw<34)continue;
     var sub=rh>=36;
-    var fs=sub?Math.min((rh-15)*0.44,cw*0.24,46):Math.min(rh*0.52,cw*0.24,46);
+    var fs=sub?Math.min((rh-15)*0.5,cw*0.27,52):Math.min(rh*0.6,cw*0.27,52);
     if(fs<8)continue;
     if(!best||fs>best.fs)best={c:c,fs:fs,sub:sub};
   }
@@ -66,6 +73,8 @@ function fit(){
   gr.style.gridTemplateColumns='repeat('+best.c+',1fr)';
   gr.style.gridAutoRows='1fr';
   var ns=gr.querySelectorAll('.n'),rs=gr.querySelectorAll('.r');
+  var cells=gr.querySelectorAll('.p');
+  for(var i=0;i<cells.length;i++){cells[i].className='p r'+(Math.floor(i/best.c)%3);}
   for(var i=0;i<ns.length;i++){
     ns[i].style.fontSize=best.fs+'px';
     rs[i].style.display=best.sub?'block':'none';
