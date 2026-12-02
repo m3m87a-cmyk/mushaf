@@ -42,9 +42,9 @@ main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inse
 <div class="hd"><img src="icon-192.png" alt="مصحف المدينة"><div><h1>مُصْحَفُ الْمَدِينَةِ التَّفَاعُلِيُّ</h1><p>طَبْعَةُ مُجَمَّعِ الْمَلِكِ فَهْدٍ • بِصَوْتِ الشَّيْخِ مُحَمَّدِ صِدِّيقِ الْمِنْشَاوِيِّ</p></div></div>
 <main>
 <div class="btnrow">
-<button id="inst">📲 تثبيت التطبيق</button>
+<button id="inst"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>تثبيت التطبيق</button>
 <button id="resume"></button>
-<button id="fsb2">⛶ مِلْءُ الشَّاشَةِ</button>
+<button id="fsb2"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ</button>
 </div>
 <div class="grid" id="gr"></div>
 <div class="ft">تصميم الفقير إلى الله تعالى محمد بن عبد القادر البحيري<br>لَا تَنْسَوْنِي وَوَالِدَيَّ مِنْ خَالِصِ دُعَائِكُمْ</div>
@@ -93,7 +93,7 @@ try{
   var best=null;
   for(var i=0;i<10;i++){var st=JSON.parse(localStorage.getItem('mstate_p'+i)||'null');if(st&&st.p){if(!best||st.t>=(best.st.t||0))best={i:i,st:st};}}
   if(best){var b=document.getElementById('resume');b.style.display='block';
-    b.textContent='▶ متابعة التصفح';
+    b.textContent='متابعة التصفح';
     b.onclick=function(){location.href='p'+(best.i+1)+'.html';};}
 }catch(e){}
 // install prompt
@@ -105,7 +105,7 @@ document.getElementById('inst').onclick=function(){
 };
 // fullscreen toggle
 var fsb2=document.getElementById('fsb2');
-function fs2chg(){var on=document.fullscreenElement||document.webkitFullscreenElement;fsb2.textContent=on?'خروج':'⛶ مِلْءُ الشَّاشَةِ';fit();}
+function fs2chg(){var on=document.fullscreenElement||document.webkitFullscreenElement;fsb2.innerHTML=on?'خروج':'<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ';fit();}
 document.addEventListener('fullscreenchange',fs2chg);document.addEventListener('webkitfullscreenchange',fs2chg);
 fsb2.onclick=function(){var d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
   if(on){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x){try{x.call(d);}catch(y){}}}
