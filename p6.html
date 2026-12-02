@@ -294,9 +294,10 @@ var c2=document.createElement('style');c2.textContent=
 'body.nobar #fsh{top:0}'+
 '#bt{display:none!important}'+
 '#foot{position:fixed;bottom:0;left:0;right:0;background:#1a6b3a;color:#fff;text-align:center;padding:4px;font-size:.95rem;z-index:20;white-space:normal;line-height:1.35;font-family:Tahoma,Arial,sans-serif;font-weight:700;direction:rtl}'+
+'#foot{display:none!important}'+
+'body:has(#idx.open) #foot{display:block!important;z-index:300}'+
 'body.nobar #foot{display:none!important}'+
-'body:not(.nobar) #zc{bottom:34px!important}'+
-'@media(max-width:560px){#foot{font-size:.82rem}body:not(.nobar) #zc{bottom:52px!important}}';
+'@media(max-width:560px){#foot{font-size:.82rem}}';
 document.head.appendChild(c2);
 document.head.appendChild(css);
 /* hor slider gets its own box so it can rotate in the vertical dock */
@@ -307,7 +308,7 @@ pu.classList.add('h');
 var tab=document.createElement('button');tab.id='ptab';tab.textContent='✏️';tab.title='إظهار شريط القلم';document.body.appendChild(tab);
 var PD={edge:'top',pos:0.5};try{var _pd=JSON.parse(localStorage.getItem('penDock')||'null');if(_pd&&_pd.edge)PD=_pd;}catch(e){}
 function pdSave(){try{localStorage.setItem('penDock',JSON.stringify(PD));}catch(e){}}
-var BOT=108,R={l:4,t:60,w:60,h:40};
+var BOT=66,R={l:4,t:60,w:60,h:40};
 function barH(){var b=document.getElementById('bar');if(!b||document.body.classList.contains('nobar'))return 0;var r=b.getBoundingClientRect();return r.bottom>0?Math.round(r.bottom)+20:0;}
 window.placePen=function(){try{
  if(!pu.classList.contains('on')||pu.classList.contains('hid'))return;
