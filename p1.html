@@ -65,11 +65,10 @@ body.nobar #stage{top:0}body.nobar #zc,body.nobar #pnum,body.nobar .nv{display:n
 #lis button{font-family:inherit;font-weight:800;font-size:1.2rem;border:0;border-radius:12px;padding:8px 16px;margin:4px;cursor:pointer;background:#2e7d32;color:#fff}
 #lis button.g{background:#fff;color:#2e7d32;border:2px solid #2e7d32}
 #lmsg{min-height:1.4em;color:#b71c1c;font-weight:700}
-#qb{display:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:#fff;border:3px solid #2e7d32;border-radius:14px;padding:6px 12px;box-shadow:0 4px 14px #0005;font-weight:800;font-size:1.15rem;white-space:nowrap}
-#qb.open{display:flex;gap:8px;align-items:center}
+#qb{display:none;position:fixed;left:0;right:0;top:60px;z-index:60;background:#fff;border:0;border-bottom:3px solid #2e7d32;padding:4px 8px;box-shadow:0 3px 10px #0004;font-weight:800;font-size:1.05rem;white-space:nowrap}
+#qb.open{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto}#qb button{height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}#qb .fsd{width:36px;height:36px}#qb button.s{background:#c62828;color:#fff;border-color:#c62828}body.qbopen #zc{display:none}
 #qb button{font-family:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:10px;padding:6px 12px;background:#2e7d32;color:#fff;cursor:pointer}
 #qb button.g{background:#fff;color:#2e7d32;border:2px solid #2e7d32}
-#qb.open{flex-wrap:wrap;max-width:94vw}#qb .qbr{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:4px}
 .fsd{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px #0004;cursor:pointer;padding:0;flex:none}
 #qb button.fsd{background:var(--c)}
 .fsi{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid #e8a13a;border-radius:12px;cursor:pointer;font-weight:800;font-size:1.05rem}
@@ -113,7 +112,7 @@ body.nobar #stage{top:0}body.nobar #zc,body.nobar #pnum,body.nobar .nv{display:n
 <div id="idx" onclick="if(event.target===this)tIdx()"><div id="panel"><h2>☰ الفهرس <button class="g" style="background:#fff;color:#7a4d10;border:2px solid #e8a13a;border-radius:12px;font-family:inherit;font-size:1.1rem;padding:4px 12px;cursor:pointer" onclick="tIdx()">✕ إغلاق</button></h2>
 <div id="gp"><span style="font-weight:800">اذهب إلى صفحة</span><input id="gpn" inputmode="numeric" placeholder="1-604"><button onclick="gp()">اذهب</button></div>
 <div id="fsl" style="display:none"><h3>🔖 الفواصل</h3><div id="fsx"></div></div><h3>السور</h3><div id="ixs"></div></div></div>
-<div id="qb"><span id="qt"></span><button onclick="qPlay()">▶ استماع</button><button class="g" onclick="qFrom()">▶ من هنا</button><button class="g" onclick="qClose()">✕</button><div class="qbr"><span style="font-size:.95rem;color:#555">🔖 فاصل:</span><button class="fsd" style="--c:#c62828" title="الفاصل الأحمر" onclick="addFasl(0)"></button><button class="fsd" style="--c:#1565c0" title="الفاصل الأزرق" onclick="addFasl(1)"></button><button class="fsd" style="--c:#2e7d32" title="الفاصل الأخضر" onclick="addFasl(2)"></button></div></div>
+<div id="qb"><span id="qt"></span><button onclick="qPlay()">▶ استماع</button><button class="g" onclick="qFrom()">▶ من هنا</button><button class="s" onclick="qStop()">■ إيقاف</button><button class="fsd" style="--c:#c62828" title="الفاصل الأحمر" onclick="addFasl(0)"></button><button class="fsd" style="--c:#1565c0" title="الفاصل الأزرق" onclick="addFasl(1)"></button><button class="fsd" style="--c:#2e7d32" title="الفاصل الأخضر" onclick="addFasl(2)"></button><button class="g" onclick="qClose()">✕</button></div>
 <div id="lis"><div style="font-weight:900;color:#1b5e20;font-size:1.3rem">🎧 الاستماع - <span id="lrn">الشيخ محمد صديق المنشاوي</span> (مرتل)</div>
 <div><label>السورة <select id="ls"></select></label><label>من آية <input id="lf" type="number" min="1" value="1" style="width:5em"></label><label>إلى آية <input id="lt" type="number" min="1" value="7" style="width:5em"></label></div>
 <div><label>تكرار المقطع <select id="lr"><option>1</option><option>2</option><option>3</option><option>5</option><option>7</option><option>10</option><option value="0">بلا توقف</option></select></label><label>تكرار كل آية <select id="le"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label><button class="g" onclick="lWhole()">كل السورة</button></div>
@@ -137,7 +136,8 @@ function mk(p){var d=document.createElement('div');d.className='pgw';d.dataset.p
 function render(){layout();var bk=document.getElementById('book');bk.innerHTML='';var ps=spreadPages(cur);
  var avH=innerHeight,avW=innerWidth,n=1;
  var SF=Math.min(avW/W,avH/H),SC=Math.max(avW/W,avH/H),SM=Math.min(avW/(W*0.948),avH/(H*0.994));
- var s0=Math.min(SC,SM)*ZM,h=H*s0,w=W*s0;
+ var land=(avW>avH&&avH<=500);
+ var s0=(land?avW/W:Math.min(SC,SM))*ZM,h=H*s0,w=W*s0;
  var order=single?[ps[0]]:[ps[1],ps[0]];
  order.forEach(function(p){if(!p){var e=document.createElement('div');e.className='pgw';e.style.width=w+'px';e.style.height=h+'px';bk.appendChild(e);return;}var d=mk(p);d.style.width=w+'px';d.style.height=h+'px';bk.appendChild(d);});
  document.getElementById('pnum').textContent=cur>HI?'ختام':single?cur:(ps[1]?ps[0]+' - '+ps[1]:ps[0]);
@@ -156,8 +156,9 @@ document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')flip(1);e
 var sx=null,sy0=null;var stg=document.getElementById('stage');
 stg.addEventListener('touchstart',function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy0=e.touches[0].clientY;}},{passive:true});
 stg.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy0;sx=null;if(ZM<=1.05&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){flip(dx>0?1:-1);}else if(Math.abs(dy)>28&&Math.abs(dy)>Math.abs(dx)*1.2&&ZM<=1.05){var nb=document.body.classList.contains('nobar');if(dy<0&&!nb){document.body.classList.add('nobar');render();}else if(dy>0&&nb){document.body.classList.remove('nobar');render();}}},{passive:true});
-document.getElementById('book').addEventListener('click',function(e){var t=e.target;if(!t.classList||!t.classList.contains('sg'))return;selA=+t.dataset.g;paint();var i=ayInfo(selA);document.getElementById('qt').textContent=sName(i[0])+' - آية '+i[1];document.getElementById('qb').classList.add('open');});
-function qClose(){document.getElementById('qb').classList.remove('open');selA=0;paint();}
+document.getElementById('book').addEventListener('click',function(e){var t=e.target;if(!t.classList||!t.classList.contains('sg'))return;selA=+t.dataset.g;paint();var i=ayInfo(selA);document.getElementById('qt').textContent=sName(i[0])+' - آية '+i[1];document.getElementById('qb').classList.add('open');document.body.classList.add('qbopen');});
+function qClose(){document.getElementById('qb').classList.remove('open');document.body.classList.remove('qbopen');selA=0;paint();}
+function qStop(){lStop();qClose();}
 function qPlay(){var g=selA;qClose();startRange(g,g,1,1);}
 function qFrom(){var g=selA,i=ayInfo(g);qClose();startRange(g,gOf(i[0],M.sur[i[0]-1][2]),1,1);}
 window.addEventListener('resize',function(){render();});
@@ -231,7 +232,7 @@ function addFasl(i){if(!selA)return;var g=selA,ia=ayInfo(g);FSL[i]={g:g,p:M.ap[g
 function delFasl(i){FSL[i]=null;saveFasl();renderFasl();}
 function renderFasl(){var w=document.getElementById('fsl'),x=document.getElementById('fsx');if(!w)return;var has=FSL.some(function(f){return !!f;});w.style.display=has?'block':'none';x.innerHTML='';FSL.forEach(function(f,i){if(!f)return;var d=document.createElement('div');d.className='fsi';d.innerHTML='<span class="fsd" style="--c:'+FSLC[i]+'"></span><span class="fst">سورة '+sName(f.s)+' - آية '+f.a+' - صفحة '+f.p+'</span><button class="fsx" title="حذف الفاصل">✕</button>';d.querySelector('.fsx').onclick=function(ev){ev.stopPropagation();delFasl(i);};d.onclick=function(){goFasl(i);};x.appendChild(d);});}
 function goFasl(i){var f=FSL[i];if(!f)return;tIdx();if(f.p>=LO&&f.p<=HI){selA=f.g;goPage(f.p);paint();setTimeout(function(){var e=document.querySelector('.sg.sel');if(e){var st=document.getElementById('stage'),r=e.getBoundingClientRect(),sr=st.getBoundingClientRect();st.scrollTop+=(r.top-sr.top)-sr.height*0.35;}},200);}else{var k=partOf(f.p),u=(M.links&&M.links[k])?M.links[k]:null;if(u)location.href=u+'#p='+f.p+'&a='+f.g;}}
-document.getElementById('book').addEventListener('contextmenu',function(e){var t=e.target;if(!t.classList||!t.classList.contains('sg'))return;e.preventDefault();selA=+t.dataset.g;paint();var i=ayInfo(selA);document.getElementById('qt').textContent=sName(i[0])+' - آية '+i[1];document.getElementById('qb').classList.add('open');});
+document.getElementById('book').addEventListener('contextmenu',function(e){var t=e.target;if(!t.classList||!t.classList.contains('sg'))return;e.preventDefault();selA=+t.dataset.g;paint();var i=ayInfo(selA);document.getElementById('qt').textContent=sName(i[0])+' - آية '+i[1];document.getElementById('qb').classList.add('open');document.body.classList.add('qbopen');});
 renderFasl();
 render();document.getElementById('zl').textContent=Math.round(ZM*100)+'%';
 </script><script>(function(){
