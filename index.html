@@ -48,7 +48,7 @@ main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inse
 <div class="btnrow">
 <button id="inst"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>تثبيت التطبيق</button>
 
-<button id="fsb2"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ</button>
+
 </div>
 <div class="grid" id="gr"></div>
 <div class="ft"><span class="f1">إعداد الفقير إلى عفو ربه محمد بن عبد القادر البحيري</span><span class="f2">للتواصل والدعم</span><a class="f3" href="mailto:m3m87a@gmail.com">m3m87a@gmail.com</a></div>
@@ -95,13 +95,11 @@ document.getElementById('inst').onclick=function(){
   if(deferred){deferred.prompt();return;}
   alert('لِتَثْبِيتِ التَّطْبِيقِ:\n\nفِي كْرُوم (أَنْدْرُوِيد): اضْغَطْ ⋮ ثُمَّ «تَثْبِيتُ التَّطْبِيقِ» أَوْ «إِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».\n\nفِي سَفَارِي (آيْفُون): اضْغَطْ زَرَّ الْمُشَارَكَةِ ثُمَّ «إِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».');
 };
-// fullscreen toggle
-var fsb2=document.getElementById('fsb2');
-function fs2chg(){var on=document.fullscreenElement||document.webkitFullscreenElement;fsb2.innerHTML=on?'خروج':'<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ';fit();}
-document.addEventListener('fullscreenchange',fs2chg);document.addEventListener('webkitfullscreenchange',fs2chg);
-fsb2.onclick=function(){var d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
-  if(on){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x){try{x.call(d);}catch(y){}}}
-  else{var r=e.requestFullscreen||e.webkitRequestFullscreen;if(r){try{var p=r.call(e);if(p&&p.catch)p.catch(function(){});}catch(x){}}else{alert('هَٰذَا الْجِهَازُ لَا يَدْعَمُ مِلْءَ الشَّاشَةِ.');}}};
+// fullscreen: enter on first touch, re-enter on return
+var _fsd=false;function fsH(){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){_fsd=true;return;}if(_fsd)return;_fsd=true;var e=d.documentElement,r=e.requestFullscreen||e.webkitRequestFullscreen;if(!r)return;try{var p=r.call(e);if(p&&p.catch)p.catch(function(){_fsd=false;});}catch(x){_fsd=false;}}
+['pointerup','touchend','click'].forEach(function(n){document.addEventListener(n,fsH,true);});
+document.addEventListener('fullscreenchange',function(){var on=document.fullscreenElement||document.webkitFullscreenElement;if(!on)_fsd=false;fit();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&_fsd!==null){var d=document;if(!(d.fullscreenElement||d.webkitFullscreenElement)){var e=d.documentElement,r=e.requestFullscreen||e.webkitRequestFullscreen;if(r)try{var p=r.call(e);if(p&&p.catch)p.catch(function(){});}catch(x){}}}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 fit();setTimeout(fit,300);
 </script>
