@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مصحف المدينة التفاعلي - مجمع الملك فهد</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b5e20">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصحف المدينة">
+<meta property="og:title" content="مصحف المدينة التفاعلي">
+<meta property="og:description" content="طبعة مجمع الملك فهد • بصوت الشيخ محمد صديق المنشاوي">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://m3m87a-cmyk.github.io/mushaf/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4ecd4;color:#1b3a24;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+.hd{width:100%;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px;border-bottom:4px solid #c9a227}
+.hd img{width:44px;height:44px;border-radius:12px;border:2px solid #c9a227}
+.hd h1{font-size:clamp(1.05rem,4.6vw,1.6rem);margin:0;font-weight:900}
+.hd p{margin:2px 0 0;font-size:clamp(.68rem,2.9vw,.9rem);opacity:.95}
+main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));flex:1;min-height:0;display:flex;flex-direction:column}
+#resume{display:none;padding:4px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#6a3394,#4b2272);color:#fff;font-family:inherit;font-size:clamp(.78rem,3.2vw,.95rem);font-weight:900;cursor:pointer;white-space:nowrap}
+.btnrow{display:flex;gap:8px;margin:0 0 6px;justify-content:space-between;align-items:center}
+#inst,#fsb2{flex:0 0 auto;padding:4px 10px;border-radius:10px;background:#fff;border:2px solid #c9a227;color:#7a4d10;font-family:inherit;font-size:clamp(.78rem,3.2vw,.95rem);font-weight:800;cursor:pointer;white-space:nowrap}
+#fsb2{background:#e8f5e9;border-color:#1b5e20;color:#1b5e20}
+.grid{display:grid;gap:5px;flex:1;min-height:0}
+.p{border:2px solid #1b5e20;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#1b5e20;font-weight:900;padding:2px;overflow:hidden;text-align:center;line-height:1.25}
+.p.r1{background:#e8f5e9}
+.p.r2{background:#fff3da}
+.p .n{white-space:nowrap}
+.p .r{color:#7a4d10;font-weight:800;white-space:nowrap}
+.p:active{background:#d7e9ff}
+.ft{text-align:center;color:#7a4d10;font-size:.78rem;font-weight:700;line-height:1.5;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="hd"><img src="icon-192.png" alt="مصحف المدينة"><div><h1>مُصْحَفُ الْمَدِينَةِ التَّفَاعُلِيُّ</h1><p>طَبْعَةُ مُجَمَّعِ الْمَلِكِ فَهْدٍ • بِصَوْتِ الشَّيْخِ مُحَمَّدِ صِدِّيقِ الْمِنْشَاوِيِّ</p></div></div>
+<main>
+<div class="btnrow">
+<button id="inst"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>تثبيت التطبيق</button>
+<button id="resume"></button>
+<button id="fsb2"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ</button>
+</div>
+<div class="grid" id="gr"></div>
+<div class="ft">تصميم الفقير إلى الله تعالى محمد بن عبد القادر البحيري<br>لَا تَنْسَوْنِي وَوَالِدَيَّ مِنْ خَالِصِ دُعَائِكُمْ</div>
+</main>
+<script>
+var S=[[1,"الفاتحة",1,1],[2,"البقرة",2,1],[3,"آل عمران",50,1],[4,"النساء",77,2],[5,"المائدة",106,2],[6,"الأنعام",128,3],[7,"الأعراف",151,3],[8,"الأنفال",177,3],[9,"التوبة",187,4],[10,"يونس",208,4],[11,"هود",221,4],[12,"يوسف",235,4],[13,"الرعد",249,5],[14,"إبراهيم",255,5],[15,"الحجر",262,5],[16,"النحل",267,5],[17,"الإسراء",282,5],[18,"الكهف",293,5],[19,"مريم",305,6],[20,"طه",312,6],[21,"الأنبياء",322,6],[22,"الحج",332,6],[23,"المؤمنون",342,6],[24,"النور",350,6],[25,"الفرقان",359,6],[26,"الشعراء",367,7],[27,"النمل",377,7],[28,"القصص",385,7],[29,"العنكبوت",396,7],[30,"الروم",404,7],[31,"لقمان",411,7],[32,"السجدة",415,7],[33,"الأحزاب",418,7],[34,"سبأ",428,8],[35,"فاطر",434,8],[36,"يس",440,8],[37,"الصافات",446,8],[38,"ص",453,8],[39,"الزمر",458,8],[40,"غافر",467,8],[41,"فصلت",477,8],[42,"الشورى",483,9],[43,"الزخرف",489,9],[44,"الدخان",496,9],[45,"الجاثية",499,9],[46,"الأحقاف",502,9],[47,"محمد",507,9],[48,"الفتح",511,9],[49,"الحجرات",515,9],[50,"ق",518,9],[51,"الذاريات",520,9],[52,"الطور",523,9],[53,"النجم",526,9],[54,"القمر",528,9],[55,"الرحمن",531,9],[56,"الواقعة",534,9],[57,"الحديد",537,9],[58,"المجادلة",542,10],[59,"الحشر",545,10],[60,"الممتحنة",549,10],[61,"الصف",551,10],[62,"الجمعة",553,10],[63,"المنافقون",554,10],[64,"التغابن",556,10],[65,"الطلاق",558,10],[66,"التحريم",560,10],[67,"الملك",562,10],[68,"القلم",564,10],[69,"الحاقة",566,10],[70,"المعارج",568,10],[71,"نوح",570,10],[72,"الجن",572,10],[73,"المزمل",574,10],[74,"المدثر",575,10],[75,"القيامة",577,10],[76,"الإنسان",578,10],[77,"المرسلات",580,10],[78,"النبأ",582,10],[79,"النازعات",583,10],[80,"عبس",585,10],[81,"التكوير",586,10],[82,"الانفطار",587,10],[83,"المطففين",587,10],[84,"الانشقاق",589,10],[85,"البروج",590,10],[86,"الطارق",591,10],[87,"الأعلى",591,10],[88,"الغاشية",592,10],[89,"الفجر",593,10],[90,"البلد",594,10],[91,"الشمس",595,10],[92,"الليل",595,10],[93,"الضحى",596,10],[94,"الشرح",596,10],[95,"التين",597,10],[96,"العلق",597,10],[97,"القدر",598,10],[98,"البينة",598,10],[99,"الزلزلة",599,10],[100,"العاديات",599,10],[101,"القارعة",600,10],[102,"التكاثر",600,10],[103,"العصر",601,10],[104,"الهمزة",601,10],[105,"الفيل",601,10],[106,"قريش",602,10],[107,"الماعون",602,10],[108,"الكوثر",602,10],[109,"الكافرون",603,10],[110,"النصر",603,10],[111,"المسد",603,10],[112,"الإخلاص",604,10],[113,"الفلق",604,10],[114,"الناس",604,10]];
+var gr=document.getElementById('gr');
+S.forEach(function(s){
+  var a=document.createElement('a');a.className='p';a.href='p'+s[3]+'.html#p='+s[2];
+  a.innerHTML='<span class="n">'+s[1]+'</span><span class="r">'+s[0]+' • صفحة '+s[2]+'</span>';
+  gr.appendChild(a);
+});
+function fit(){
+  var W=gr.clientWidth,H=gr.clientHeight,gap=5,best=null;
+  if(W<50||H<50)return;
+  for(var c=3;c<=14;c++){
+    var rows=Math.ceil(S.length/c);
+    var cw=(W-(c-1)*gap)/c, rh=(H-(rows-1)*gap)/rows;
+    if(rh<16||cw<34)continue;
+    var sub=rh>=36;
+    var fs=sub?Math.min((rh-15)*0.5,cw*0.27,52):Math.min(rh*0.6,cw*0.27,52);
+    if(fs<8)continue;
+    if(!best||fs>best.fs)best={c:c,fs:fs,sub:sub};
+  }
+  if(!best)best={c:6,fs:11,sub:false};
+  gr.style.gridTemplateColumns='repeat('+best.c+',1fr)';
+  gr.style.gridAutoRows='1fr';
+  var ns=gr.querySelectorAll('.n'),rs=gr.querySelectorAll('.r');
+  var cells=gr.querySelectorAll('.p');
+  for(var i=0;i<cells.length;i++){cells[i].className='p r'+(Math.floor(i/best.c)%3);}
+  for(var i=0;i<ns.length;i++){
+    ns[i].style.fontSize=best.fs+'px';
+    rs[i].style.display=best.sub?'block':'none';
+    rs[i].style.fontSize=Math.max(8,Math.round(best.fs*0.6))+'px';
+  }
+  for(var i=0;i<ns.length;i++){
+    var f=best.fs,g=ns[i].parentElement.clientWidth-4;
+    while(ns[i].scrollWidth>g&&f>7){f-=0.5;ns[i].style.fontSize=f+'px';}
+  }
+}
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',fit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+// resume: newest saved position across parts
+try{
+  var best=null;
+  for(var i=0;i<10;i++){var st=JSON.parse(localStorage.getItem('mstate_p'+i)||'null');if(st&&st.p){if(!best||st.t>=(best.st.t||0))best={i:i,st:st};}}
+  if(best){var b=document.getElementById('resume');b.style.display='block';
+    b.textContent='متابعة التصفح';
+    b.onclick=function(){location.href='p'+(best.i+1)+'.html';};}
+}catch(e){}
+// install prompt
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+document.getElementById('inst').onclick=function(){
+  if(deferred){deferred.prompt();return;}
+  alert('لِتَثْبِيتِ التَّطْبِيقِ:\n\nفِي كْرُوم (أَنْدْرُوِيد): اضْغَطْ ⋮ ثُمَّ «تَثْبِيتُ التَّطْبِيقِ» أَوْ «إِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».\n\nفِي سَفَارِي (آيْفُون): اضْغَطْ زَرَّ الْمُشَارَكَةِ ثُمَّ «إِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ».');
+};
+// fullscreen toggle
+var fsb2=document.getElementById('fsb2');
+function fs2chg(){var on=document.fullscreenElement||document.webkitFullscreenElement;fsb2.innerHTML=on?'خروج':'<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" style="vertical-align:-.2em;margin-left:4px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>مِلْءُ الشَّاشَةِ';fit();}
+document.addEventListener('fullscreenchange',fs2chg);document.addEventListener('webkitfullscreenchange',fs2chg);
+fsb2.onclick=function(){var d=document,e=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
+  if(on){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x){try{x.call(d);}catch(y){}}}
+  else{var r=e.requestFullscreen||e.webkitRequestFullscreen;if(r){try{var p=r.call(e);if(p&&p.catch)p.catch(function(){});}catch(x){}}else{alert('هَٰذَا الْجِهَازُ لَا يَدْعَمُ مِلْءَ الشَّاشَةِ.');}}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+fit();setTimeout(fit,300);
+</script>
+<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v16')caches.delete(k);});});}}catch(e){}</script>
+</body>
+</html>
