@@ -108,7 +108,7 @@ body.nobar #stage{top:0}body.nobar #zc,body.nobar #pnum,body.nobar .nv{display:n
 <div id="stage"><div id="book"></div></div>
 <button class="nv" id="nvn" onclick="flip(1)" title="الصفحة التالية">‹</button><button class="nv" id="nvp" onclick="flip(-1)" title="الصفحة السابقة">›</button>
 <div id="zc"><button onclick="zoom(1)" title="تكبير">＋</button><span id="zl" style="min-width:46px;text-align:center;font-size:1.05rem;color:#7a4d10">100%</span><button onclick="zoom(-1)" title="تصغير">－</button></div><div id="pnum"></div>
-<div id="bar"><button id="ixb" onclick="tIdx()">☰ الفهرس</button><button class="g" id="penb" onclick="penTog()">✏️ تأشير</button><b id="ttl">مصحف المدينة النبوية - مجمع الملك فهد</b><button class="g lis" id="lisb" onclick="tLis()">🎧 الاستماع</button><select id="rsel" onchange="setRec(this.value)" title="اختيار القارئ"></select><button class="g" id="fsb" onclick="tBig()">⛶ ملء الشاشة</button></div>
+<div id="bar"><button id="ixb" onclick="tIdx()">☰ الفهرس</button><button class="g" id="penb" onclick="penTog()">✏️ تأشير</button><button class="g" id="fsb" onclick="tBig()">⛶ ملء الشاشة</button><b id="ttl">مصحف المدينة</b><button class="g lis" id="lisb" onclick="tLis()">🎧 الاستماع</button><select id="rsel" onchange="setRec(this.value)" title="اختيار القارئ"></select></div><button id="fsh" title="إخفاء أو إظهار الأشرطة" onclick="if(document.body.classList.contains('nobar'))showBarsTap();else hideBars();">⌄</button><div id="foot"><span style="color:#ffe082">إعداد الأستاذ محمد عبد القادر البحيري</span> · <span style="color:#80deea">0567717618</span> · <span style="color:#f8bbd0">m3m87a@gmail.com</span></div>
 <div id="idx" onclick="if(event.target===this)tIdx()"><div id="panel"><h2>☰ الفهرس <button class="g" style="background:#fff;color:#7a4d10;border:2px solid #e8a13a;border-radius:12px;font-family:inherit;font-size:1.1rem;padding:4px 12px;cursor:pointer" onclick="tIdx()">✕ إغلاق</button></h2>
 <div id="gp"><span style="font-weight:800">اذهب إلى صفحة</span><input id="gpn" inputmode="numeric" placeholder="1-604"><button onclick="gp()">اذهب</button></div>
 <div id="fsl" style="display:none"><h3>🔖 الفواصل</h3><div id="fsx"></div></div><h3>السور</h3><div id="ixs"></div></div></div>
@@ -282,6 +282,22 @@ P+'.v .spw input[type=range]{position:absolute;left:50%;top:58%;width:60px!impor
 '#pgrip{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8a13a;color:#fff;font-size:15px;line-height:1;cursor:grab;touch-action:none;user-select:none;flex:0 0 auto}#pgrip:active{cursor:grabbing}'+
 P+'.hid{display:none!important}'+
 '#ptab{display:none;position:fixed;z-index:92;width:44px;height:44px;border-radius:50%;border:3px solid #e8a13a;background:#fff;font-size:1.3rem;box-shadow:0 3px 12px #0006;padding:0}#ptab.on{display:block}';
+
+/* top bar + fixed footer (approved design) */
+var c2=document.createElement('style');c2.textContent=
+'html body #bar{background:#1a6b3a!important;border-bottom:0!important;color:#fff;direction:rtl;gap:clamp(3px,1.2vw,8px)!important}'+
+'html body #bar b#ttl{display:block!important;flex:1;text-align:center;color:#fff!important;font-size:.9rem!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'+
+'html body #bar button,html body #bar button#penb,html body #bar button#penb.on,html body #bar button.g,html body #bar button.lis{background:#fff!important;color:#1a6b3a!important;border:3px solid #1a6b3a!important;border-radius:14px!important;font-weight:800!important;box-shadow:none!important;padding:3px 8px!important;flex:0 0 auto}'+
+'html body #bar button#penb.on{background:#c8e6c9!important;font-size:0!important}'+
+'html body #bar #rsel{max-width:19vw;font-size:.75rem;border:2px solid #fff;border-radius:10px;background:#fff;color:#1a6b3a}'+
+'#fsh{display:block;position:fixed;top:calc(var(--bh,52px) - 1px);left:50%;transform:translateX(-50%);z-index:95;background:#1a6b3a;color:#fff;border:0;border-radius:0 0 16px 16px;padding:0 26px;font-size:1.3rem;line-height:1.1;cursor:pointer;opacity:.75;font-family:inherit}'+
+'body.nobar #fsh{top:0}'+
+'#bt{display:none!important}'+
+'#foot{position:fixed;bottom:0;left:0;right:0;background:#1a6b3a;color:#fff;text-align:center;padding:4px;font-size:.95rem;z-index:20;white-space:normal;line-height:1.35;font-family:Tahoma,Arial,sans-serif;font-weight:700;direction:rtl}'+
+'body.nobar #foot{display:none!important}'+
+'body:not(.nobar) #zc{bottom:34px!important}'+
+'@media(max-width:560px){#foot{font-size:.82rem}body:not(.nobar) #zc{bottom:52px!important}}';
+document.head.appendChild(c2);
 document.head.appendChild(css);
 /* hor slider gets its own box so it can rotate in the vertical dock */
 var hor=document.getElementById('hor');if(hor&&hor.parentNode===pu){var w=document.createElement('span');w.className='spw';pu.insertBefore(w,hor);w.appendChild(hor);}
@@ -291,8 +307,8 @@ pu.classList.add('h');
 var tab=document.createElement('button');tab.id='ptab';tab.textContent='✏️';tab.title='إظهار شريط القلم';document.body.appendChild(tab);
 var PD={edge:'top',pos:0.5};try{var _pd=JSON.parse(localStorage.getItem('penDock')||'null');if(_pd&&_pd.edge)PD=_pd;}catch(e){}
 function pdSave(){try{localStorage.setItem('penDock',JSON.stringify(PD));}catch(e){}}
-var BOT=66,R={l:4,t:60,w:60,h:40};
-function barH(){var b=document.getElementById('bar');if(!b||document.body.classList.contains('nobar'))return 0;var r=b.getBoundingClientRect();return r.bottom>0?Math.round(r.bottom):0;}
+var BOT=108,R={l:4,t:60,w:60,h:40};
+function barH(){var b=document.getElementById('bar');if(!b||document.body.classList.contains('nobar'))return 0;var r=b.getBoundingClientRect();return r.bottom>0?Math.round(r.bottom)+20:0;}
 window.placePen=function(){try{
  if(!pu.classList.contains('on')||pu.classList.contains('hid'))return;
  var v=PD.edge==='left'||PD.edge==='right';pu.classList.toggle('v',v);pu.classList.toggle('h',!v);
