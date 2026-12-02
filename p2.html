@@ -197,7 +197,7 @@ function pageUrl(p){if(urls[p])return urls[p];var t=document.getElementById('w'+
 function ayInfo(g){var s=1;while(M.cum[s]<g)s++;return [s,g-M.cum[s-1]];}
 function gOf(s,a){return M.cum[s-1]+a;}
 function sName(s){return M.sur[s-1][1];}
-function layout(){single=innerHeight>=innerWidth;}
+function layout(){single=true;}
 function spreadPages(p){if(single)return [p];var r=p%2?p:p-1;return [r,r+1<=HI?r+1:0];}
 function mk(p){var d=document.createElement('div');d.className='pgw';d.dataset.p=p;if(p>HI){d.appendChild(document.getElementById('endcard').content.cloneNode(true));d.style.background='#fff';d.style.containerType='inline-size';return d;}
  var im=document.createElement('img');im.src=pageUrl(p);d.appendChild(im);
