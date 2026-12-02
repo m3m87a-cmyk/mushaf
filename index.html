@@ -41,7 +41,7 @@ main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inse
 .ft .f3{color:#1565c0;text-decoration:none;direction:ltr;unicode-bidi:embed}
 .ft .f3:active{text-decoration:underline}
 </style>
-</head>
+<script>(function(){try{if(location.hash==='#idx')return;var R=[[1,61],[62,120],[121,181],[182,241],[242,301],[302,361],[362,421],[422,481],[482,541],[542,605]];var hm=location.hash.match(/p=(\d+)/);if(hm){var p=+hm[1];for(var k=0;k<10;k++){if(p>=R[k][0]&&p<=R[k][1]){location.replace('p'+(k+1)+'.html'+location.hash);return;}}return;}var ml=JSON.parse(localStorage.getItem('mlast')||'null');if(ml&&+ml.part>=0&&+ml.part<=9&&+ml.p>=1){location.replace('p'+(+ml.part+1)+'.html');}}catch(e){}})();</script></head>
 <body>
 <div class="hd"><img src="icon-192.png" alt="مصحف المدينة"><div><h1>مُصْحَفُ الْمَدِينَةِ التَّفَاعُلِيُّ</h1><p>طَبْعَةُ مُجَمَّعِ الْمَلِكِ فَهْدٍ • بِصَوْتِ الشَّيْخِ مُحَمَّدِ صِدِّيقِ الْمِنْشَاوِيِّ</p></div></div>
 <main>
@@ -103,6 +103,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&_fs
 if('serviceWorker' in navigator){var _hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSW&&!window._rl){window._rl=1;location.reload();}});navigator.serviceWorker.register('sw.js').catch(function(){});}
 fit();setTimeout(fit,300);
 </script>
-<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v28')caches.delete(k);});});}}catch(e){}</script>
+<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v29')caches.delete(k);});});}}catch(e){}</script>
 </body>
 </html>
