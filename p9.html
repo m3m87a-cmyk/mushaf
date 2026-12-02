@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مصحف المدينة النبوية - مجمع الملك فهد - تفاعلي بصوت المنشاوي</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#3b2f1e;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#3b2f1e;-webkit-user-select:none;user-select:none}
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مصحف المدينة النبوية - مجمع الملك فهد - تفاعلي بصوت المنشاوي</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#3b2f1e;-webkit-user-select:none;user-select:none}
 *{box-sizing:border-box}
 #bar{transition:transform .25s;position:fixed;top:0;right:0;left:0;height:52px;z-index:50;background:#fff;border-bottom:3px solid #e8a13a;display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:0 2px 8px #0002}
 #bar b{flex:1;color:#c2641a;font-size:1.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -104,7 +104,7 @@ body.nobar #stage{top:0}body.nobar #zc,body.nobar #pnum,body.nobar .nv{display:n
 #gp input{font-size:clamp(1rem,3.6vw,1.3rem)}
 @media (max-height:500px){.nv{height:56px!important}#zc{bottom:6px!important}}
 @media (max-width:520px){#bar button{font-size:0;padding:3px 8px}#bar button#penb{font-size:0!important}#ixb:after{content:'☰';font-size:1.25rem}#penb:after{content:'✏️';font-size:1.1rem}#lisb:after{content:'🎧';font-size:1.1rem}#fsb:after{content:'⛶';font-size:1.2rem}#rsel{max-width:30vw}}
-</style></head><body><div id="jsd">⚠️ حَمِّلِ الْمِلَفَّ ثُمَّ افْتَحْهُ مِنَ «الْمِلَفَّاتِ/التَّنْزِيلَاتِ» بِمُتَصَفِّحِ كْرُوم أَوْ سَفَارِي لِيَعْمَلَ التَّفَاعُلُ وَالصَّوْتُ.</div>
+</style></head><body><div id="splash" style="position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Tahoma,Arial,sans-serif;color:#1b5e20;font-weight:800;font-size:1.4rem;direction:rtl"><img src="icon-192.png" width="120" height="120" alt="" style="border-radius:22px;box-shadow:0 4px 16px #0003"><div>مصحف المدينة</div><div style="font-size:1rem;color:#7a4d10">جارٍ فتح الصفحة...</div></div><div id="jsd">⚠️ حَمِّلِ الْمِلَفَّ ثُمَّ افْتَحْهُ مِنَ «الْمِلَفَّاتِ/التَّنْزِيلَاتِ» بِمُتَصَفِّحِ كْرُوم أَوْ سَفَارِي لِيَعْمَلَ التَّفَاعُلُ وَالصَّوْتُ.</div>
 <div id="stage"><div id="book"></div></div>
 <button class="nv" id="nvn" onclick="flip(1)" title="الصفحة التالية">‹</button><button class="nv" id="nvp" onclick="flip(-1)" title="الصفحة السابقة">›</button>
 <div id="zc"><button onclick="zoom(1)" title="تكبير">＋</button><span id="zl" style="min-width:46px;text-align:center;font-size:1.05rem;color:#7a4d10">100%</span><button onclick="zoom(-1)" title="تصغير">－</button></div><div id="pnum"></div>
@@ -133,17 +133,22 @@ function spreadPages(p){if(single)return [p];var r=p%2?p:p-1;return [r,r+1<=HI?r
 function mk(p){var d=document.createElement('div');d.className='pgw';d.dataset.p=p;if(p>HI){d.appendChild(document.getElementById('endcard').content.cloneNode(true));d.style.background='#fff';d.style.containerType='inline-size';return d;}
  var im=document.createElement('img');im.src=pageUrl(p);d.appendChild(im);
  M.pages[p-1].forEach(function(s){var e=document.createElement('div');e.className='sg';e.dataset.g=s[0];e.style.left=(s[1]/W*100)+'%';e.style.top=(s[2]/H*100)+'%';e.style.width=((s[3]-s[1])/W*100)+'%';e.style.height=((s[4]-s[2])/H*100)+'%';d.appendChild(e);});return d;}
-function render(){layout();var bk=document.getElementById('book');bk.innerHTML='';var ps=spreadPages(cur);
+var _rt=0,PL={};function preImg(p){if(p<LO||p>HI||PL[p])return;try{var i=new Image();i.src=pageUrl(p);PL[p]=i;if(i.decode)i.decode().catch(function(){});}catch(e){}}
+function render(){layout();var bk=document.getElementById('book');var ps=spreadPages(cur);
  var avH=innerHeight,avW=innerWidth,n=1;
  var SF=Math.min(avW/W,avH/H),SC=Math.max(avW/W,avH/H),SM=Math.min(avW/(W*0.948),avH/(H*0.994));
  var land=(avW>avH&&avH<=500);
  var s0=(land?avW/W:Math.min(SC,SM))*ZM,h=H*s0,w=W*s0;
  var order=single?[ps[0]]:[ps[1],ps[0]];
- order.forEach(function(p){if(!p){var e=document.createElement('div');e.className='pgw';e.style.width=w+'px';e.style.height=h+'px';bk.appendChild(e);return;}var d=mk(p);d.style.width=w+'px';d.style.height=h+'px';bk.appendChild(d);});
+ var nodes=[];order.forEach(function(p){if(!p){var e=document.createElement('div');e.className='pgw';e.style.width=w+'px';e.style.height=h+'px';nodes.push(e);return;}var d=mk(p);d.style.width=w+'px';d.style.height=h+'px';nodes.push(d);});
+ var tok=++_rt,imgs=[];nodes.forEach(function(n){var i=n.querySelector('img');if(i)imgs.push(i);});
+ function commit(){if(tok!==_rt)return;bk.innerHTML='';nodes.forEach(function(n){bk.appendChild(n);});var sp=document.getElementById('splash');if(sp)sp.remove();
  document.getElementById('pnum').textContent=cur>HI?'ختام':single?cur:(ps[1]?ps[0]+' - '+ps[1]:ps[0]);
  document.getElementById('ttl').textContent='مصحف المدينة'+(cur>HI?' - الختام':' - صفحة '+cur)+' · نسخة 16';
  if(window.penPage)penPage(ps.join('_'));
- paint();[ps[0]-1,ps[0]+2].forEach(function(p){if(p>=1&&p<=NP)try{pageUrl(p);}catch(e){}});saveSt();}
+ paint();[ps[0]+1,ps[0]-1,ps[0]+2,ps[0]-2,ps[0]+3].forEach(preImg);saveSt();}
+ Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(commit);}
+setTimeout(function(){var sp=document.getElementById('splash');if(sp)sp.remove();},15000);
 function paint(){document.querySelectorAll('.sg').forEach(function(e){var g=+e.dataset.g;e.classList.toggle('on',g===playA);e.classList.toggle('sel',g===selA&&g!==playA);});follow();}
 var _lc=-1;function follow(){var st=document.getElementById('stage');if(!st)return;if(_lc!==cur){_lc=cur;st.scrollTop=0;if(ZM<=1)st.scrollLeft=0;}if(!playA)return;var e=document.querySelector('.sg.on');if(!e)return;var r=e.getBoundingClientRect(),sr=st.getBoundingClientRect(),dy=0,dx=0;
  dy=(r.top-sr.top)-sr.height*0.35;if(Math.abs(dy)<40)dy=0;
