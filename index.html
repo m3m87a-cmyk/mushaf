@@ -41,7 +41,7 @@ main{width:100%;max-width:1100px;padding:8px 10px calc(10px + env(safe-area-inse
 .ft .f3{color:#1565c0;text-decoration:none;direction:ltr;unicode-bidi:embed}
 .ft .f3:active{text-decoration:underline}
 </style>
-<script>(function(){try{if(location.hash==='#idx')return;var R=[[1,61],[62,120],[121,181],[182,241],[242,301],[302,361],[362,421],[422,481],[482,541],[542,605]];var hm=location.hash.match(/p=(\d+)/);if(hm){var p=+hm[1];for(var k=0;k<10;k++){if(p>=R[k][0]&&p<=R[k][1]){location.replace('p'+(k+1)+'.html'+location.hash);return;}}return;}var ml=JSON.parse(localStorage.getItem('mlast')||'null');if(ml&&+ml.part>=0&&+ml.part<=9&&+ml.p>=1){location.replace('p'+(+ml.part+1)+'.html');}}catch(e){}})();</script></head>
+<script>(function(){try{if(location.hash==='#idx'||location.hash==='#m')return;var R=[[1,61],[62,120],[121,181],[182,241],[242,301],[302,361],[362,421],[422,481],[482,541],[542,605]];var hm=location.hash.match(/p=(\d+)/);if(hm){var p=+hm[1];for(var k=0;k<10;k++){if(p>=R[k][0]&&p<=R[k][1]){location.replace('p'+(k+1)+'.html'+location.hash);return;}}return;}var ml=JSON.parse(localStorage.getItem('mlast')||'null');if(ml&&+ml.part>=0&&+ml.part<=9&&+ml.p>=1){location.replace('p'+(+ml.part+1)+'.html');}}catch(e){}})();</script></head>
 <body>
 <div class="hd"><img src="icon-192.png" alt="مصحف المدينة"><div><h1>مُصْحَفُ الْمَدِينَةِ التَّفَاعُلِيُّ</h1><p>طَبْعَةُ مُجَمَّعِ الْمَلِكِ فَهْدٍ • بِصَوْتِ الشَّيْخِ مُحَمَّدِ صِدِّيقِ الْمِنْشَاوِيِّ</p></div></div>
 <main>
@@ -103,6 +103,39 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&_fs
 if('serviceWorker' in navigator){var _hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSW&&!window._rl){window._rl=1;location.reload();}});navigator.serviceWorker.register('sw.js').catch(function(){});}
 fit();setTimeout(fit,300);
 </script>
-<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v31')caches.delete(k);});});}}catch(e){}</script>
+<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v32')caches.delete(k);});});}}catch(e){}</script>
+<script>/* owner stats: GoatCounter public counter (read-only totals, no keys) */
+(function(){
+var PUB=false;
+var GC='https://mushafalmadinah.goatcounter.com/counter/TOTAL.json';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function owner(){return ls('mo')==='1';}
+function hsh(s){if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('m$'+s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')});}return Promise.resolve('p'+(''+s).split('').reduce(function(a,c){return((a*31)^c.charCodeAt(0))>>>0},7));}
+function refit(){if(window.fit)fit();}
+function btn(){if(document.getElementById('gcb'))return;if(!PUB&&!owner())return;var b=document.createElement('button');b.id='gcb';b.type='button';b.textContent='\u{1F4CA} \u0627\u0644\u0625\u062d\u0635\u0627\u0621\u0627\u062a';b.style.cssText='flex:0 0 auto;padding:4px 10px;border-radius:10px;background:#fff;border:2px solid #6a3394;color:#4b2272;font-family:inherit;font-size:clamp(.78rem,3.2vw,.95rem);font-weight:800;cursor:pointer;white-space:nowrap';b.onclick=panel;document.querySelector('.btnrow').appendChild(b);}
+function activate(){var saved=ls('mo_h');function done(){ls('mo','1');btn();alert('تم تفعيل الإحصاءات على هذا الجهاز');panel();}
+ if(!saved){var a=prompt('أنشئ رمز المالك (4 خانات أو أكثر). يُظهر الإحصاءات على أجهزتك فقط:');if(a==null)return;a=a.trim();if(a.length<4){alert('الرمز قصير');return;}var b=prompt('أعد كتابة الرمز للتأكيد:');if(b==null)return;if(a!==b.trim()){alert('الرمزان غير متطابقين');return;}hsh(a).then(function(x){ls('mo_h',x);done();});}
+ else{var c=prompt('أدخل رمز المالك:');if(c==null)return;hsh(c.trim()).then(function(x){if(x===saved){done();}else alert('الرمز غير صحيح');});}}
+function row(t,v){return '<div style="flex:1;min-width:60px;background:#f7f1dc;border:1px solid #c9a227;border-radius:8px;padding:6px 2px"><div style="font-size:1.25rem;color:#1b5e20;font-weight:900" id="'+v+'">…</div><div style="font-size:.7rem;color:#7a4d10">'+t+'</div></div>';}
+function panel(){var old=document.getElementById('gcp');if(old){old.remove();refit();return;}
+ var p=document.createElement('div');p.id='gcp';p.style.cssText='width:100%;background:#fff;border:2px solid #c9a227;border-radius:10px;padding:8px;margin:0 0 6px;text-align:center;color:#1b3a24;font-weight:800;font-size:clamp(.78rem,3.2vw,.95rem)';
+ p.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b>إحصاءات التطبيق</b><button type="button" id="gcx" style="border:0;background:none;font-size:1rem;cursor:pointer;color:#7a4d10">✕</button></div>'
+ +'<div style="display:flex;gap:6px;margin:6px 0">'+row('اليوم','gcd')+row('الأسبوع','gcw')+row('الشهر','gcm')+row('الإجمالي','gct')+'</div>'
+ +(owner()?'<div style="margin:4px 0">الظهور: <button type="button" id="gcm1" style="border:2px solid #6a3394;border-radius:8px;padding:2px 10px;font-family:inherit;font-weight:800;cursor:pointer"></button> <button type="button" id="gcm2" style="border:2px solid #6a3394;border-radius:8px;padding:2px 10px;font-family:inherit;font-weight:800;cursor:pointer"></button></div><div id="gcn" style="font-size:.68rem;color:#7a4d10;line-height:1.5"></div>':'')
+ +'<div style="font-size:.68rem;color:#7a4d10">تتحدث الأرقام كل بضع ساعات • <span id="gcoff" style="text-decoration:underline;cursor:pointer">تعطيل الإحصاءات على هذا الجهاز</span></div>';
+ var gr=document.getElementById('gr');gr.parentNode.insertBefore(p,gr);refit();
+ p.querySelector('#gcx').onclick=function(){p.remove();refit();};
+ var off=p.querySelector('#gcoff');if(off)off.onclick=function(){try{localStorage.removeItem('mo');}catch(e){}var b=document.getElementById('gcb');if(b)b.remove();p.remove();refit();};
+ function paintVis(){var v=ls('mo_vis')||'me';var b1=p.querySelector('#gcm1'),b2=p.querySelector('#gcm2');if(!b1)return;b1.textContent='لي وحدي';b2.textContent='للجميع';b1.style.background=v==='me'?'#6a3394':'#fff';b1.style.color=v==='me'?'#fff':'#4b2272';b2.style.background=v==='all'?'#6a3394':'#fff';b2.style.color=v==='all'?'#fff':'#4b2272';
+  var n=p.querySelector('#gcn');if(PUB){n.textContent='الإحصاءات ظاهرة للجميع حاليا. لإرجاعها «لي وحدي» أخبر المساعد.';}else{n.textContent=v==='all'?'حُفظ اختيارك «للجميع». ليظهر للزوار فعليا يلزم تحديث صغير للتطبيق: أخبر المساعد «أظهر الإحصاءات للجميع» ويُفعَّل خلال دقائق.':'تظهر الإحصاءات لك وحدك على هذا الجهاز، ولا يراها الزوار.';}}
+ var b1=p.querySelector('#gcm1'),b2=p.querySelector('#gcm2');if(b1){b1.onclick=function(){ls('mo_vis','me');paintVis();};b2.onclick=function(){ls('mo_vis','all');paintVis();};paintVis();}
+ var d=new Date(),td=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+ function num(u,id){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var e=document.getElementById(id);if(e)e.textContent=j.count||'0';}).catch(function(){var e=document.getElementById(id);if(e)e.textContent='!';});}
+ num(GC+'?start='+td,'gcd');num(GC+'?start=week','gcw');num(GC+'?start=month','gcm');num(GC,'gct');
+}
+window._gcm=activate;
+if(location.hash==='#m'){try{history.replaceState(null,'',location.pathname);}catch(e){}activate();}
+btn();
+})();</script>
 <script data-goatcounter="https://mushafalmadinah.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
