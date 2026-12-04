@@ -103,7 +103,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&_fs
 if('serviceWorker' in navigator){var _hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSW&&!window._rl){window._rl=1;location.reload();}});navigator.serviceWorker.register('sw.js').catch(function(){});}
 fit();setTimeout(fit,300);
 </script>
-<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v34')caches.delete(k);});});}}catch(e){}</script>
+<script>/* drop stale offline copies and check for a new service worker every time the home screen opens */try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){if(k!=='mushaf-madinah-v35')caches.delete(k);});});}}catch(e){}</script>
 <script>/* owner stats: GoatCounter public counter + Firebase public-read/owner-write switch (no secrets) */
 (function(){
 var GC='https://mushafalmadinah.goatcounter.com/counter/TOTAL.json';
