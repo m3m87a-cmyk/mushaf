@@ -172,7 +172,7 @@ html body #penui.v .spw input[type=range]{width:120px!important;margin:-17px 0 0
 <div id="stage"><div id="book"></div></div>
 <button class="nv" id="nvn" onclick="flip(1)" title="الصفحة التالية">‹</button><button class="nv" id="nvp" onclick="flip(-1)" title="الصفحة السابقة">›</button>
 <div id="pnum"></div>
-<div id="bar"><button id="ixb" onclick="tIdx()">☰ الفهرس</button><button class="g" id="penb" onclick="penTog()">✏️ تأشير</button><b id="ttl">مصحف المدينة</b><button class="g lis" id="lisb" onclick="tLis()">🎧 الاستماع</button><select id="rsel" onchange="setRec(this.value)" title="اختيار القارئ"></select></div><button id="fsh" title="إخفاء أو إظهار الأشرطة" onclick="if(document.body.classList.contains('nobar'))showBarsTap();else hideBars();">⌄</button><div id="foot"><div style="color:#ffd54f;font-weight:900;line-height:1.7">صَمَّمَ هَذَا الْعَمَلَ الْفَقِيرُ إِلَى عَفْوِ رَبِّهِ <span style="color:#fff">محمد بن عبدالقادر البحيري</span>، غَفَرَ اللَّهُ لَهُ وَلِوَالِدَيْهِ وَأَجَارَهُمْ مِنَ النَّارِ</div><div style="margin-top:2px"><span style="color:#fff;white-space:nowrap;margin:0 8px;font-weight:900">للتواصل والدعم</span> <a href="mailto:m3m87a@gmail.com" dir="ltr" style="color:#90caf9;text-decoration:none;font-weight:900">m3m87a@gmail.com</a></div></div>
+<div id="bar"><button id="ixb" onclick="tIdx()">☰ الفهرس</button><button class="g" id="penb" onclick="penTog()">✏️ تأشير</button><b id="ttl">مصحف المدينة</b><button class="g lis" id="lisb" onclick="tLis()">🎧 الاستماع</button><select id="rsel" onchange="setRec(this.value)" title="اختيار القارئ"></select></div><button id="fsh" title="إخفاء أو إظهار الأشرطة" onclick="if(document.body.classList.contains('nobar'))showBarsTap();else hideBars();">⌄</button><div id="foot"><div style="color:#ffd54f;font-weight:900;line-height:1.7;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px">لا تنسوا الدعاء لمصمم هذا العمل ولوالديه ولأهله أجمعين <span style="color:#fff;white-space:nowrap">للتواصل والدعم</span> <a href="mailto:m3m87a@gmail.com" dir="ltr" style="color:#90caf9;text-decoration:none;font-weight:900">m3m87a@gmail.com</a></div></div>
 <div id="rpk"><div id="rph"><button onclick="rpClose()">✕ إغلاق</button><span>مصحف المدينة - الاستماع<br><small style="font-size:.75em;font-weight:700;color:#ffd54f">اختر القارئ</small></span></div><div id="rpl"></div></div><div id="idx" onclick="if(event.target===this)tIdx()"><div id="panel"><h2>☰ الفهرس <button class="g" style="background:#fff;color:#1b5e20;border:2px solid #2e7d32;border-radius:12px;font-family:inherit;font-size:1.1rem;padding:4px 12px;cursor:pointer;font-weight:800" onclick="location.href='index.html#idx'">🏠 الرئيسية</button> <button class="g" style="background:#fff;color:#7a4d10;border:2px solid #e8a13a;border-radius:12px;font-family:inherit;font-size:1.1rem;padding:4px 12px;cursor:pointer" onclick="tIdx()">✕ إغلاق</button></h2>
 <div id="gp"><span style="font-weight:800">اذهب إلى صفحة</span><input id="gpn" inputmode="numeric" placeholder="1-604"><button onclick="gp()">اذهب</button></div>
 <div id="fsl" style="display:none"><h3>🔖 الفواصل</h3><div id="fsx"></div></div><h3>السور</h3><div id="ixs"></div></div></div>
@@ -542,6 +542,8 @@ var css=document.createElement('style');css.textContent=
 '#twc.on{display:flex}'+
 'body.pbf.nobar #bar{transform:none!important;visibility:hidden;pointer-events:none}'+
 'body.pbf.nobar #bar #penb{visibility:visible!important;pointer-events:auto!important}'+
+'#twx{display:none;position:fixed;z-index:96;width:38px;height:38px;border-radius:50%;background:#c62828;border:3px solid #fff;color:#fff;font:900 1.2rem Arial,sans-serif;align-items:center;justify-content:center;box-shadow:0 2px 8px #0005;cursor:pointer;padding:0;line-height:1;touch-action:manipulation}'+
+'#twx.on{display:flex}'+
 '#twl{display:none;position:fixed;z-index:97;flex-direction:column;background:#fff;border:2px solid #8e24aa;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px #0005;padding:0}'+
 '#twl.on{display:flex}'+
 '#twl button{display:block;width:100%;border:0;border-bottom:1px solid #e1bee7;background:#fff;color:#4a148c;font:900 1.05rem Arial,sans-serif;padding:6px 0;cursor:pointer;text-align:center;line-height:1.2}'+
@@ -551,30 +553,34 @@ var css=document.createElement('style');css.textContent=
 '#amn.open{display:flex}'+
 '#amb{background:#fffdf5;border:3px solid #1b5e20;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:240px;box-shadow:0 8px 30px #0007}'+
 '#amb .amt{text-align:center;font-weight:900;color:#1b5e20;font-size:1.15rem}'+
-'#amb .row{display:flex;gap:10px;justify-content:center;align-items:center}'+
-'#amb button{font-family:inherit;font-weight:900;font-size:1.15rem;border-radius:12px;padding:9px 18px;cursor:pointer;border:3px solid #1b5e20;background:#1b5e20;color:#fff}'+
-'#amb button.tf{background:#fff;color:#1b5e20}'+
-'#amb .fsd{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0003;padding:0}'+
-'#amb .cls{background:#eceff1;color:#263238;border-color:#455a64;padding:6px 14px;font-size:1rem;align-self:center}';
+'#amb .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}'+
+'#amb{padding:10px 12px;gap:8px;min-width:0;max-width:96vw}'+
+'#amb #amr1{flex-wrap:nowrap;gap:6px;direction:rtl}'+
+'#amb #amr1 button{font-family:inherit;font-weight:900;font-size:1.2rem;line-height:1;border-radius:10px;padding:8px 10px;margin:0;cursor:pointer;border:0;color:#fff;white-space:nowrap}'+
+'#amb #amfs{background:#1565c0}#amb #amtf{background:#e65100}#amb #amst{background:#2e7d32}#amb #amr1 .cls{background:#c62828;color:#fff}'+
+'#amb .fsd{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0003;padding:0;cursor:pointer}'+
+'/*amb*/';
 document.head.appendChild(css);
 var pb=document.getElementById('penb'),pu=document.getElementById('penui');
 var penActive=false,curW=3;
 try{curW=Math.min(10,Math.max(1,parseInt(localStorage.getItem('rpcW'),10)||3));}catch(e){}
 if(window.penW)window.penW(curW);
 var twc=document.createElement('button');twc.id='twc';twc.type='button';twc.textContent=curW;twc.title='سماكة القلم';document.body.appendChild(twc);
+var twx=document.createElement('button');twx.id='twx';twx.type='button';twx.textContent='\u2715';twx.title='إلغاء وضع القلم';document.body.appendChild(twx);
 var twl=document.createElement('div');twl.id='twl';
 for(var i=1;i<=10;i++){(function(n){var bb=document.createElement('button');bb.type='button';bb.textContent=n;if(n===curW)bb.className='sel';bb.addEventListener('click',function(e){e.stopPropagation();setW(n);twl.classList.remove('on');});twl.appendChild(bb);})(i);}
 document.body.appendChild(twl);
 function setW(n){curW=n;twc.textContent=n;if(window.penW)window.penW(n);try{localStorage.setItem('rpcW',n);}catch(e){}
  var bs=twl.querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].classList.toggle('sel',+bs[k].textContent===n);}
-function placeC(){var r=pb.getBoundingClientRect();twc.style.left=Math.max(4,Math.min(innerWidth-42,r.left+r.width/2-19))+'px';twc.style.top=(r.bottom+6)+'px';}
+function placeC(){var r=pb.getBoundingClientRect();var l=Math.max(4,Math.min(innerWidth-42,r.left+r.width/2-19))+'px';twx.style.left=l;twx.style.top=(r.bottom+6)+'px';twc.style.left=l;twc.style.top=(r.bottom+50)+'px';}
+twx.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();penSet(false);});
 twc.addEventListener('click',function(e){e.stopPropagation();
  if(twl.classList.contains('on')){twl.classList.remove('on');return;}
  var r=twc.getBoundingClientRect();twl.style.width=r.width+'px';twl.style.left=r.left+'px';twl.style.top=(r.bottom+4)+'px';twl.classList.add('on');});
 function red(){var r=document.querySelector('#penui .cl[data-c="#ff0000"]');if(r&&window.penCol)window.penCol(r);}
 function penSet(v){penActive=v;window.penTog();pu.classList.add('hid');
- if(v){red();setW(curW);document.body.classList.remove('nobar');twc.classList.add('on');placeC();}
- else{twc.classList.remove('on');twl.classList.remove('on');
+ if(v){red();setW(curW);document.body.classList.remove('nobar');twc.classList.add('on');twx.classList.add('on');placeC();}
+ else{twc.classList.remove('on');twx.classList.remove('on');twl.classList.remove('on');
   setTimeout(function(){if(!penActive){document.body.classList.remove('nobar');if(_hideSoon)_hideSoon(4000);}},350);}}
 if(pb){pb.removeAttribute('onclick');pb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(pbMoved){pbMoved=false;return;}penSet(!penActive);});}
 var _hideBars=window.hideBars,_hideSoon=window.hideSoon;
@@ -590,11 +596,11 @@ function pbPlace(){if(!pbPos)return;pbFloat();
  pb.style.left=Math.min(Math.max(0,pbPos.x*innerWidth),Math.max(0,innerWidth-z))+'px';
  pb.style.top=Math.min(Math.max(0,pbPos.y*innerHeight),Math.max(0,innerHeight-zh))+'px';
  if(penActive)placeC();}
-if(pb){pb.style.touchAction='manipulation';
+if(pb){pb.style.touchAction='none';
  pb.addEventListener('contextmenu',function(e){e.preventDefault();});
  pb.addEventListener('pointerdown',function(e){pbMoved=false;pbDrag=false;var r=pb.getBoundingClientRect();pbD={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY};
   try{pb.setPointerCapture(e.pointerId);}catch(x){}
-  clearTimeout(pbLp);pbLp=setTimeout(function(){pbDrag=true;if(navigator.vibrate)navigator.vibrate(30);},450);});
+  clearTimeout(pbLp);pbLp=setTimeout(function(){pbDrag=true;if(navigator.vibrate)navigator.vibrate(30);},2000);});
  pb.addEventListener('pointermove',function(e){if(!pbD)return;
   if(!pbDrag){if(Math.abs(e.clientX-pbD.x0)+Math.abs(e.clientY-pbD.y0)>12)clearTimeout(pbLp);return;}
   e.preventDefault();pbMoved=true;pbFloat();var z=pb.offsetWidth||60,zh=pb.offsetHeight||40;
@@ -610,13 +616,14 @@ var rsel=document.getElementById('rsel'),_mc=document.createElement('canvas').ge
 function fitRsel(){try{var o=rsel.options[rsel.selectedIndex];if(!o)return;var cs=getComputedStyle(rsel);_mc.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var w=Math.ceil(_mc.measureText(o.textContent).width)+36;rsel.style.setProperty('width',w+'px','important');}catch(e){}}
 if(rsel){var _sr=window.setRec;window.setRec=function(v){_sr(v);fitRsel();};fitRsel();setTimeout(fitRsel,400);addEventListener('resize',fitRsel);}
 var amn=document.createElement('div');amn.id='amn';
-amn.innerHTML='<div id="amb"><div class="amt" id="amtt"></div><div class="row" id="amr1"><button type="button" id="amfs">🔖 فاصل</button><button type="button" class="tf" id="amtf">📖 تفسير</button></div><div class="row" id="amr2" style="display:none"><button type="button" class="fsd" data-i="0" style="background:#c62828" title="فاصل التلاوة"></button><button type="button" class="fsd" data-i="1" style="background:#1565c0" title="فاصل الحفظ"></button><button type="button" class="fsd" data-i="2" style="background:#2e7d32" title="فاصل المفضلة"></button></div><button type="button" class="cls" id="amx">✕ إغلاق</button></div>';
+amn.innerHTML='<div id="amb"><div class="amt" id="amtt"></div><div class="row" id="amr1"><button type="button" id="amfs">فاصل</button><button type="button" id="amtf">تفسير</button><button type="button" id="amst">تلاوة</button><button type="button" class="cls" id="amx">إغلاق</button></div><div class="row" id="amr2" style="display:none"><button type="button" class="fsd" data-i="0" style="background:#c62828" title="فاصل التلاوة"></button><button type="button" class="fsd" data-i="1" style="background:#1565c0" title="فاصل الحفظ"></button><button type="button" class="fsd" data-i="2" style="background:#2e7d32" title="فاصل المفضلة"></button></div></div>';
 document.body.appendChild(amn);
 var amG=0;
 function amClose(){amn.classList.remove('open');selA=0;paint();}
 window.ayahMenu=function(g){amG=g;selA=g;paint();var i=ayInfo(g);document.getElementById('amtt').textContent='سورة '+sName(i[0])+' - آية '+i[1];document.getElementById('amr1').style.display='flex';document.getElementById('amr2').style.display='none';amn.classList.add('open');};
 window.qMenu=function(g){window._lpAt=Date.now();window.ayahMenu(g);};
 document.getElementById('amfs').addEventListener('click',function(e){e.stopPropagation();document.getElementById('amr1').style.display='none';document.getElementById('amr2').style.display='flex';});
+document.getElementById('amst').addEventListener('click',function(e){e.stopPropagation();var g=amG;amn.classList.remove('open');selA=0;paint();startRange(g,6236,1,1);if(window.hideSoon)hideSoon(300);});
 document.getElementById('amtf').addEventListener('click',function(e){e.stopPropagation();var g=amG;amn.classList.remove('open');selA=0;paint();tfOpen(g);});
 document.getElementById('amx').addEventListener('click',function(e){e.stopPropagation();amClose();});
 amn.addEventListener('click',function(e){if(e.target===amn)amClose();});
