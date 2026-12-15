@@ -106,7 +106,7 @@ body.nobar #stage{top:0}body.nobar #zc,body.nobar #pnum,body.nobar .nv{display:n
 @media (max-width:520px){#bar button{font-size:0;padding:3px 8px}#bar button#penb{font-size:0!important}#ixb:after{content:'☰';font-size:1.25rem}#penb:after{content:'✏️';font-size:1.1rem}#lisb:after{content:'🎧';font-size:1.1rem}#fsb:after{content:'⛶';font-size:1.2rem}#rsel{max-width:30vw}}
 
 /* v18 */
-#lis{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important}
+/* v21: أُزيل تمركز نافذة الاستماع القديم */
 #lis .pkin{width:4.2em;text-align:center;font-weight:900;font-size:1.4rem;background:#fff8e1;border:3px solid #ef6c00;color:#bf360c;cursor:pointer;border-radius:12px}
 #tfp{display:none;position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.5);align-items:center;justify-content:center}#tfp.open{display:flex}
 #tfb{background:#fdfaf0;border:4px solid #1b5e20;border-radius:18px;width:min(680px,94vw);max-height:86vh;display:flex;flex-direction:column;padding:10px;gap:8px}
@@ -177,10 +177,12 @@ html body #penui.v .spw input[type=range]{width:120px!important;margin:-17px 0 0
 <div id="gp"><span style="font-weight:800">اذهب إلى صفحة</span><input id="gpn" inputmode="numeric" placeholder="1-604"><button onclick="gp()">اذهب</button></div>
 <div id="fsl" style="display:none"><h3>🔖 الفواصل</h3><div id="fsx"></div></div><h3>السور</h3><div id="ixs"></div></div></div>
 <div id="qb"><span id="qt"></span><button class="qp" onclick="qPlay()">▶ استماع</button><button class="g qc" id="qcont" onclick="qContT()">∞ تلاوة مستمرة</button><button class="s qs" onclick="qStop()">■ إيقاف</button><button class="qtf" onclick="qTaf()">📖 التفسير</button><span id="qfs"><b>فواصل</b><button class="fsd" style="--c:#c62828" title="فاصل الحفظ" onclick="addFasl(1)"></button><button class="fsd" style="--c:#1565c0" title="فاصل التلاوة" onclick="addFasl(0)"></button><button class="fsd" style="--c:#2e7d32" title="فاصل المفضلة" onclick="addFasl(2)"></button></span><button class="g qx" onclick="qClose()">✕</button></div>
-<div id="lis"><div style="font-weight:900;color:#1b5e20;font-size:1.3rem">🎧 الاستماع - <span id="lrn">الشيخ محمد صديق المنشاوي</span> (مرتل)</div>
-<div><label>السورة <select id="ls"></select></label><label>من آية <input id="lf" type="number" min="1" value="1" class="pkin" readonly></label><label>إلى آية <input id="lt" type="number" min="1" value="7" class="pkin" readonly></label></div>
-<div><label>تكرار المقطع <select id="lr"><option value="0">بدون تكرار</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label><label>تكرار كل آية <select id="le"><option value="0">بدون تكرار</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label><button class="g" onclick="lWhole()">كل السورة</button></div>
-<div><button onclick="lStart()">▶ ابدأ</button><button class="g" onclick="lPause()" id="lpb">⏸ إيقاف مؤقت</button><button class="g" onclick="lStop()">⏹ إنهاء</button><button class="g" onclick="tLis()">✕ إغلاق</button></div><div id="lmsg"></div></div><div id="tfp"><div id="tfb">
+<div id="lis" class="lbar" role="region" aria-label="شريط الاستماع">
+<div class="lbr lr1"><button id="lbg" type="button" title="اسحب من هنا لتحريك الشريط" aria-label="تحريك الشريط">⠿</button><span class="lfld sur"><span class="lcap">السورة</span><select id="ls" aria-label="السورة"></select></span><span class="lfld"><span class="lcap">من آية</span><input id="lf" type="number" min="1" value="1" class="pkin" readonly aria-label="من آية"></span><span class="lfld"><span class="lcap">إلى آية</span><input id="lt" type="number" min="1" value="7" class="pkin" readonly aria-label="إلى آية"></span><span class="lfld"><span class="lcap">تكرار المقطع</span><select id="lr"><option value="0">بدون</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span><span class="lfld"><span class="lcap">تكرار الآية</span><select id="le"><option value="0">بدون</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span></div>
+<div class="lbr lr2"><button type="button" onclick="lStart()">▶ ابدأ</button><button type="button" class="g" id="lpb" onclick="lPause()">⏸ إيقاف مؤقت</button><button type="button" class="g" onclick="lStop()">⏹ إنهاء</button></div>
+<div class="lbr lr3"><button type="button" class="lrec" id="lbchg" onclick="lbRec(event)" title="تغيير القارئ" aria-label="تغيير القارئ"><span class="lmic">🎙</span><span id="lrn">الشيخ محمد صديق المنشاوي</span><span class="lchv">▾</span></button><button type="button" class="g lcls" onclick="tLis()">✕ إغلاق</button></div>
+<div id="lmsg" aria-live="polite"></div>
+</div><div id="tfp"><div id="tfb">
 <div id="tfh"><b>التفسير - <span id="tft"></span></b><button onclick="tfClose()">✕</button></div>
 <div id="tfr"><label>من آية <input id="tff" type="number" min="1" class="pkin" readonly></label><label>إلى آية <input id="tft2" type="number" min="1" class="pkin" readonly></label><button onclick="tfShow()">عرض</button><button id="tfs" onclick="tfShare()">📷 مشاركة</button></div>
 <div id="tfc"></div>
@@ -213,7 +215,7 @@ function render(){layout();var bk=document.getElementById('book');var ps=spreadP
  var _oldHtml=bk.innerHTML,_oldRect=bk.getBoundingClientRect();
  function commit(){if(tok!==_rt)return;var _keep=_oldHtml&&cur!==0&&imgs.some(function(i){return !(i.complete&&i.naturalWidth);});var ov=null;if(_keep&&_oldRect.width>50){ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;width:'+_oldRect.width+'px;height:'+_oldRect.height+'px;overflow:hidden;background:#f6efd9';ov.innerHTML=_oldHtml;}bk.innerHTML='';nodes.forEach(function(n){bk.appendChild(n);});if(window.fitEnd)fitEnd();if(ov){ov.style.position='absolute';bk.parentNode.style.position='relative';ov.style.left=(bk.offsetLeft)+'px';ov.style.top=(bk.offsetTop)+'px';ov.style.zIndex=5;ov.style.pointerEvents='none';bk.parentNode.appendChild(ov);Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(function(){ov.remove();});setTimeout(function(){try{ov.remove();}catch(e){}},2500);}var sp=document.getElementById('splash');if(sp)sp.remove();if(_fd&&bk.animate){var dd=_fd;_fd=0;try{bk.animate([{transform:'translate3d('+(dd>0?'':'-')+'34px,0,0)',opacity:.3},{transform:'translate3d(0,0,0)',opacity:1}],{duration:190,easing:'cubic-bezier(.2,.7,.3,1)'});}catch(x){}}else _fd=0;
  document.getElementById('pnum').textContent=cur>HI?'ختام':single?cur:(ps[1]?ps[0]+' - '+ps[1]:ps[0]);
- document.getElementById('ttl').textContent='مصحف المدينة'+(cur>HI?' - الختام':' - صفحة '+cur)+' · نسخة 20';
+ document.getElementById('ttl').textContent='مصحف المدينة'+(cur>HI?' - الختام':' - صفحة '+cur)+' · نسخة 21';
  if(window.penPage)penPage(ps.join('_'));
  paint();var _q=[ps[0]+1,ps[0]-1,ps[0]+2,ps[0]-2,ps[0]+3];(function nx(){var p=_q.shift();if(p===undefined)return;(window.requestIdleCallback||function(f){setTimeout(f,60);})(function(){preImg(p);nx();});})();saveSt();}
  Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(commit);}
@@ -262,7 +264,7 @@ buildIdx();
 var au=new Audio(),au2=new Audio(),R=null;au.preload='auto';au2.preload='auto';
 function src(g){var i=ayInfo(g);return AUD+pad(i[0],3)+pad(i[1],3)+'.mp3';}
 function lmsg(t){document.getElementById('lmsg').textContent=t||'';}
-function tLis(){var l=document.getElementById('lis');l.classList.toggle('open');if(l.classList.contains('open')){var s=selA||M.ap.length&&0;var i=ayInfo(playA||gOfPage());document.getElementById('ls').value=i[0];document.getElementById('lf').value=i[1];document.getElementById('lt').value=M.sur[i[0]-1][2];}}
+function tLis(){var l=document.getElementById('lis');l.classList.toggle('open');if(l.classList.contains('open')){var s=selA||M.ap.length&&0;var i=ayInfo(playA||gOfPage());document.getElementById('ls').value=i[0];document.getElementById('lf').value=i[1];document.getElementById('lt').value=M.sur[i[0]-1][2];if(window.lbPlace)lbPlace();}else if(window.lbSave)lbSave();}
 function gOfPage(){var p=cur,best=0;for(var g=1;g<=M.ap.length;g++){if(M.ap[g-1]===p){return g;}if(M.ap[g-1]>p)break;}return 1;}
 function lWhole(){var s=+document.getElementById('ls').value;document.getElementById('lf').value=1;document.getElementById('lt').value=M.sur[s-1][2];}
 function lStart(){var s=+document.getElementById('ls').value,n=M.sur[s-1][2],f=Math.max(1,Math.min(n,+document.getElementById('lf').value||1)),t=Math.max(f,Math.min(n,+document.getElementById('lt').value||n));
@@ -289,14 +291,14 @@ cur=LO;var hm=location.hash.match(/p=(\d+)(?:&a=(\d+))?/);if(hm){cur=+hm[1];if(h
 
 var _hz=null,big=true;
 function penOn(){var p=document.getElementById('penui');return p&&p.classList.contains('on');}
-function hideBars(){clearTimeout(_hz);if(document.getElementById('idx').classList.contains('open')||document.getElementById('lis').classList.contains('open'))return;document.body.classList.add('nobar');}
+function hideBars(){clearTimeout(_hz);if(document.getElementById('idx').classList.contains('open'))return;document.body.classList.add('nobar');}
 function showBars(){document.body.classList.remove('nobar');}window.showBarsTap=showBars;
 function hideSoon(ms){clearTimeout(_hz);_hz=setTimeout(hideBars,ms);}
 var _zoom=zoom;zoom=function(d){_zoom(d);hideSoon(2200);};
 var _flip=flip;flip=function(d){_flip(d);hideSoon(250);};
 var _qPlay=qPlay;qPlay=function(){_qPlay();hideSoon(300);};
 var _qFrom=qFrom;qFrom=function(){_qFrom();hideSoon(300);};
-var _lStart=lStart;lStart=function(){_lStart();document.getElementById('lis').classList.remove('open');hideSoon(300);};
+var _lStart=lStart;lStart=function(){_lStart();if(window.lbPlace)lbPlace();};
 var _tIdx=tIdx;tIdx=function(){_tIdx();if(!document.getElementById('idx').classList.contains('open'))hideSoon(300);};
 var _fs1=false;function fsFirst(){if(_fs1)return;var d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){_fs1=true;return;}var r=e.requestFullscreen||e.webkitRequestFullscreen;if(!r)return;_fs1=true;try{var p=r.call(e);if(p&&p.catch)p.catch(function(){_fs1=false;});}catch(x){_fs1=false;}}
 ['pointerup','touchend','click'].forEach(function(n){document.addEventListener(n,fsFirst,true);});
@@ -761,5 +763,144 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')push();else if(FB.u)pull();});
 window.addEventListener('pagehide',function(){push();});
 setInterval(function(){if(document.visibilityState==='visible')push();},45000);
+})();
+</script><style id="lb50">
+/* v21: شريط الاستماع العائم القابل للسحب */
+html body #lis.lbar{display:none;position:fixed;left:4px;top:0;right:auto;bottom:auto;z-index:80;
+ width:auto;max-width:none;max-height:none;overflow:visible;transform:none;
+ background:#fff;border:3px solid #2e7d32;border-radius:16px;padding:5px 6px 7px;
+ box-shadow:0 8px 22px #0005;font-size:clamp(1.05rem,4vw,1.2rem);
+ font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#3b2f1e;line-height:1.2;
+ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html body #lis.lbar.open{display:flex;flex-direction:column;gap:5px}
+html body #lis.lbar.lbdr{box-shadow:0 14px 32px #0007;border-color:#1b5e20}
+html body #lis.lbar .lbr{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1vw,10px);width:100%;min-width:0;margin:0;padding:0}
+html body #lis.lbar .lr2,html body #lis.lbar .lr3{align-items:stretch;gap:clamp(3px,1vw,8px)}
+html body #lis.lbar .lfld{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;flex:0 0 auto}
+html body #lis.lbar .lfld.sur{flex:1 1 auto;min-width:52px;max-width:clamp(90px,24vw,300px)}
+html body #lis.lbar .lcap{font-size:clamp(.8rem,3.2vw,.92rem);font-weight:800;color:#4a5d4a;white-space:nowrap;line-height:1.15;text-align:center;overflow:hidden;text-overflow:ellipsis}
+html body #lis.lbar #ls{width:100%;height:34px;min-width:0;font-size:1em;font-weight:900;font-family:inherit;
+ border:2px solid #00838f;border-radius:10px;background:#e0f7fa;color:#004d40;padding:0 2px;text-align:center;text-align-last:center}
+html body #lis.lbar #lf,html body #lis.lbar #lt{width:2.5em;height:34px;font-size:1em;font-weight:900;font-family:inherit;
+ border:2px solid #ef6c00;border-radius:10px;background:#fff8e1;color:#bf360c;padding:0;text-align:center}
+html body #lis.lbar #lr,html body #lis.lbar #le{height:34px;max-width:5.4em;font-size:.92em;font-weight:900;font-family:inherit;
+ border:2px solid #1565c0;border-radius:10px;background:#e3f2fd;color:#0d47a1;padding:0 1px;text-align:center;text-align-last:center}
+html body #lis.lbar #lbg{flex:0 0 24px;width:24px;min-width:24px;height:auto;min-height:50px;align-self:stretch;margin:0;padding:0;
+ border:2px solid #2e7d32!important;border-radius:10px;background:#e8f5e9!important;color:#1b5e20!important;
+ font-family:inherit;font-size:1rem;line-height:1;cursor:grab;touch-action:none;
+ display:flex;align-items:center;justify-content:center}
+html body #lis.lbar .lr2>button{flex:1 1 0;min-width:0;max-width:300px;height:44px;margin:0;padding:0 4px;border-radius:12px;
+ font-family:inherit;font-size:clamp(.95rem,3.6vw,1.18rem);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #lis.lbar .lr2>button:nth-child(2){flex:1.15 1 0}
+html body #lis.lbar .lr3{align-items:center}
+html body #lis.lbar .lr3>button{flex:0 0 auto;height:42px;margin:0;padding:0 9px;border-radius:12px;
+ font-family:inherit;font-size:clamp(.85rem,3.1vw,1.05rem);font-weight:900;white-space:nowrap}
+html body #lis.lbar #lbchg{flex:1 1 auto;min-width:0;max-width:560px;display:flex;align-items:center;justify-content:center;gap:5px;
+ background:#ede7f6!important;color:#4527a0!important;border:2px solid #6a3394!important;padding:0 8px;overflow:hidden}
+html body #lis.lbar #lbchg .lmic{flex:0 0 auto;font-size:1em;line-height:1}
+html body #lis.lbar #lbchg .lchv{flex:0 0 auto;font-size:.9em;line-height:1;opacity:.85}
+html body #lis.lbar #lrn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #lis.lbar #lbchg #lrn{color:#4527a0}
+html body #lis.lbar #lmsg{position:absolute;left:0;right:0;top:100%;margin-top:4px;min-height:0;
+ background:#fff;border:2px solid #b71c1c;border-radius:12px;padding:3px 8px;color:#b71c1c;
+ font-weight:800;font-size:clamp(.78rem,2.9vw,.95rem);text-align:center;box-shadow:0 4px 12px #0003}
+html body #lis.lbar #lmsg:empty{display:none}
+@media (max-width:344px){
+html body #lis.lbar .lbr{gap:2px}
+html body #lis.lbar #lbg{flex:0 0 20px;width:20px;min-width:20px}
+html body #lis.lbar .lcap{font-size:.72rem}
+html body #lis.lbar #lf,html body #lis.lbar #lt{width:2.2em}
+html body #lis.lbar .lr2>button{font-size:.86rem;padding:0 3px}
+html body #lis.lbar .lr2>button:nth-child(2){flex:1.12 1 0}
+html body #lis.lbar .lr3>button{font-size:.88rem;padding:0 6px}
+}
+</style><script id="lbjs">
+(function(){
+var B=document.getElementById('lis');
+if(!B)return;
+var KEY='mbar21',st={x:null,y:null};
+function vw(){return document.documentElement.clientWidth||window.innerWidth||360;}
+function vh(){return document.documentElement.clientHeight||window.innerHeight||640;}
+function topH(){var t=document.getElementById('bar');var h=t?t.offsetHeight:48;return h||48;}
+function bounds(){var w=Math.max(240,vw()-8);return{w:w,minX:4,maxX:Math.max(4,vw()-w-4),minY:topH()+4};}
+function place(){
+ var b=bounds();B.style.width=b.w+'px';
+ var h=B.offsetHeight||150,maxY=Math.max(b.minY,vh()-h-6);
+ var x=(st.x==null)?b.minX:st.x,y=(st.y==null)?b.minY:st.y;
+ x=Math.min(Math.max(x,b.minX),b.maxX);y=Math.min(Math.max(y,b.minY),maxY);
+ B.style.left=x+'px';B.style.top=y+'px';B.style.right='auto';B.style.bottom='auto';
+ st.x=x;st.y=y;
+}
+window.lbPlace=place;
+window.lbSave=function(){try{localStorage.setItem(KEY,JSON.stringify({xr:st.x/vw(),yr:st.y/vh()}));}catch(e){}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&isFinite(s.xr)&&isFinite(s.yr)){st.x=s.xr*vw();st.y=s.yr*vh();}}catch(e){}
+/* سحب الشريط بالإصبع أو الفأرة */
+var drag=null;
+function isCtl(t){return !!(t&&t.closest&&t.closest('input,select,textarea,option,a'));}
+B.addEventListener('pointerdown',function(e){
+ if(drag)return;
+ var grip=e.target.closest&&e.target.closest('#lbg');
+ if(!grip&&isCtl(e.target))return;
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,bx:st.x,by:st.y,moved:false};
+ try{B.setPointerCapture(e.pointerId);}catch(_){}
+ B.classList.add('lbdr');
+ if(e.cancelable)e.preventDefault();
+},{passive:false});
+B.addEventListener('pointermove',function(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ var dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+ if(!drag.moved&&(Math.abs(dx)+Math.abs(dy))<4)return;
+ drag.moved=true;
+ var b=bounds(),h=B.offsetHeight||150;
+ var x=Math.min(Math.max(drag.bx+dx,b.minX),b.maxX);
+ var y=Math.min(Math.max(drag.by+dy,b.minY),Math.max(b.minY,vh()-h-6));
+ st.x=x;st.y=y;B.style.left=x+'px';B.style.top=y+'px';
+ if(e.cancelable)e.preventDefault();
+},{passive:false});
+function endDrag(e){
+ if(!drag||(e&&e.pointerId!==drag.id))return;
+ drag=null;B.classList.remove('lbdr');window.lbSave();
+}
+B.addEventListener('pointerup',endDrag);B.addEventListener('pointercancel',endDrag);
+addEventListener('resize',function(){if(B.classList.contains('open'))place();});
+addEventListener('orientationchange',function(){setTimeout(function(){if(B.classList.contains('open'))place();},250);});
+/* اسم السورة فقط بلا رقم داخل القائمة */
+try{var sel=document.getElementById('ls');
+ if(sel&&window.M&&M.sur){[].forEach.call(sel.options,function(o){var i=(+o.value)-1;if(M.sur[i]&&M.sur[i][1])o.textContent=M.sur[i][1];});}
+}catch(e){}
+/* اختيار القارئ من داخل الشريط */
+window.lbRec=function(ev){
+ if(ev){ev.preventDefault();ev.stopPropagation();}
+ var pk=document.getElementById('rpk'),l=document.getElementById('rpl'),b=document.getElementById('lbchg'),rs=document.getElementById('rsel');
+ if(!pk||!l||!b)return;
+ var cv=parseInt(rs&&rs.value,10)||0;
+ l.innerHTML='';
+ if(window.REC){REC.forEach(function(r,i){
+  var x=document.createElement('button');x.type='button';x.textContent=r[2];
+  if(i===cv)x.className='on';
+  x.onclick=function(){setRec(i);pk.classList.remove('open');};
+  l.appendChild(x);});}
+ var r=b.getBoundingClientRect();
+ var w=Math.min(Math.max(r.width+40,240),vw()-16);
+ var left=Math.min(Math.max(r.right-w,8),vw()-w-8);
+ l.style.top=(r.bottom+4)+'px';l.style.left=left+'px';l.style.width=w+'px';
+ l.style.maxHeight=Math.max(140,vh()-r.bottom-16)+'px';
+ pk.classList.add('open');
+};
+/* «كل السورة» داخل نافذة اختيار الآية */
+(function(){
+ var o=window.pkOpen;if(typeof o!=='function')return;
+ window.pkOpen=pkOpen=function(inp,mx){
+  o(inp,mx);
+  var pkb=document.getElementById('pkb'),g=document.getElementById('pkg');if(!pkb||!g)return;
+  var wb=document.getElementById('pkw');
+  if(!wb){wb=document.createElement('button');wb.id='pkw';wb.type='button';wb.textContent='كل السورة';
+   wb.style.cssText='background:#6a3394;color:#fff;border:0;border-radius:12px;padding:9px;font-family:inherit;font-weight:900;font-size:1.05rem;cursor:pointer';
+   wb.onclick=function(){lWhole();pkClose();};
+   pkb.insertBefore(wb,g);}
+  wb.style.display=(inp&&(inp.id==='lf'||inp.id==='lt'))?'':'none';
+ };
+})();
 })();
 </script></body></html>
